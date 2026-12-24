@@ -156,10 +156,7 @@ pub fn build(t: &Target) {
     if asm_x86 {
         std::fs::write(
             cfg.join("config.asm"),
-            format!(
-                "%define STACK_ALIGNMENT 16\n%define private_prefix dav1d\n%define ARCH_X86_64 1\n%define ARCH_X86_32 0\n%define PIC 1\n%define FORCE_VEX_ENCODING 0\n{}",
-                if prefix { "%define PREFIX 1\n" } else { "" }
-            ),
+            "%define STACK_ALIGNMENT 16\n%define private_prefix dav1d\n%define ARCH_X86_64 1\n%define ARCH_X86_32 0\n%define PIC 1\n%define FORCE_VEX_ENCODING 0\n",
         )
         .unwrap();
         let mut files: Vec<String> = X86.iter().map(|f| f.to_string()).collect();
@@ -167,7 +164,10 @@ pub fn build(t: &Target) {
             files.extend(X86_8.iter().chain(X86_16).map(|f| format!("{f}_{isa}")));
         }
         let files: Vec<(PathBuf, Vec<String>)> = files.iter().map(|f| (src.join("x86").join(f).with_extension("asm"), vec![])).collect();
-        let flags = vec!["-f".into(), t.nasm_format().into(), format!("-I{}/", src.display()), format!("-I{}/", cfg.display())];
+        let mut flags = vec!["-f".into(), t.nasm_format().into(), format!("-I{}/", src.display()), format!("-I{}/", cfg.display())];
+        if prefix {
+            flags.push("-DPREFIX".into());
+        }
         objs.extend(nasm(t, &cfg.join("asm"), &files, &flags));
     } else if asm_arm {
         let mut b = cc::Build::new();
