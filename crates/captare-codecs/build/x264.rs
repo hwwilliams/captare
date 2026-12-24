@@ -120,7 +120,8 @@ pub fn build(t: &Target) {
     } else {
         b.std("gnu99").define("_GNU_SOURCE", None).flag("-ffast-math").flag("-fomit-frame-pointer").flag("-fno-tree-vectorize").flag("-fvisibility=hidden");
         if t.x86_64() {
-            b.flag_if_supported("-mpreferred-stack-boundary=6");
+            // The STACK_ALIGNMENT of 64 above: GCC's flag, then clang's. Each refuses the other's.
+            b.flag_if_supported("-mpreferred-stack-boundary=6").flag_if_supported("-mstack-alignment=64");
         }
     }
     b.define("NDEBUG", None);
