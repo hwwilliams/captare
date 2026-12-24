@@ -72,8 +72,8 @@ installer, also install [Inno Setup 6](https://jrsoftware.org/isinfo.php); for t
 [.NET SDK](https://dotnet.microsoft.com/download) and the WiX Toolset (see
 [Building packages](#9-building-packages)).
 
-**macOS** isn't supported for now: the code and `packaging/macos` are kept, but CI doesn't
-build or test them and releases have no macOS package.
+**macOS** isn't supported for now. CI builds and tests the code there, without the media helper,
+but `packaging/macos` is only kept: nothing builds it, and releases have no macOS package.
 
 ### Optional Programs Used at Run Time
 
@@ -325,7 +325,8 @@ distribution won't run on older ones.
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs on every push and pull
 request:
 
-1. Tests and clippy on Linux; tests on Windows.
+1. Tests and clippy on Linux; tests on Windows; tests and clippy on macOS, without the media
+   helper, on the maintainer's own Mac (forks skip this one).
 2. Every package is built.
 3. Every package is installed on a clean system (Ubuntu, Debian, Fedora, Arch, plus
    Flatpak, AppImage and both Windows installers) and started. The `.msi` is also
