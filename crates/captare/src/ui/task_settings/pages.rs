@@ -24,6 +24,7 @@ use crate::ui::main_window::setting_rows::block;
 
 /// The video encoders offered here (each system has its own).
 fn encoders() -> Vec<(VideoEncoder, &'static str)> {
+    #[cfg_attr(target_os = "macos", allow(unused_mut))]
     let mut v = vec![(VideoEncoder::Auto, tr("Auto")), (VideoEncoder::Software, tr("Software"))];
     #[cfg(windows)]
     v.extend([(VideoEncoder::Nvenc, "NVIDIA"), (VideoEncoder::Amf, "AMD"), (VideoEncoder::Qsv, "Intel")]);

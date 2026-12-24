@@ -93,7 +93,9 @@ pub enum Command {
     TrayMiddleClick,
     /// Right click on the tray icon (XEmbed on X11, and Windows): open Captare's tray
     /// menu at this screen position (logical pixels). Never sent by the command line.
+    /// macOS shows the native menu instead.
     #[serde(skip)]
+    #[cfg_attr(target_os = "macos", allow(dead_code))]
     TrayMenu {
         x: i32,
         y: i32,

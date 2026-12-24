@@ -439,7 +439,8 @@ fn remembered(seen: &Seen, name: &'static str, probe: impl FnOnce() -> Result<Op
 /// The helper's command line for `p`, writing `out`. The settings are those Captare gave
 /// ffmpeg: x264/x265 at the quality as CRF with the `veryfast` preset, VP9 realtime at
 /// cpu-used 8 for WebM, a hardware encoder at the quality as its constant QP; a keyframe
-/// every two seconds.
+/// every two seconds. macOS has no recording yet: its source stops here.
+#[cfg_attr(target_os = "macos", allow(unreachable_code, unused_variables))]
 fn command(p: &Plan, out: &Path) -> Result<Command> {
     let mut c = Command::new(media()?);
     c.arg("record");

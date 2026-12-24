@@ -2,7 +2,7 @@ name: CI
 
 # Every push and pull request is built and tested on Linux and Windows, and each
 # job keeps its package as a workflow artifact. Pushing a tag `vX.Y.Z` also publishes
-# all packages on a GitHub Release.
+# all packages on a GitHub Release. macOS gets the tests only (see mac-tests).
 
 on:
   push:
@@ -89,7 +89,8 @@ jobs:
       # TEST ONLY, never shipped or committed: FFmpeg's AAC conformance samples (its FATE
       # suite) that the AAC decoder tests run (CAPTARE_FATE_AAC; they skip without it).
       # Each checked by its SHA-256.
-      - name: AAC conformance samples (test only)
+      - &fate-aac
+        name: AAC conformance samples (test only)
         run: |
           set -eu
           dir="$RUNNER_TEMP/fate-aac"
@@ -117,7 +118,8 @@ jobs:
           EOF
           echo "CAPTARE_FATE_AAC=$dir" >> "$GITHUB_ENV"
       # The same for its AC-3 and E-AC-3 recordings (CAPTARE_FATE_AC3, 2.7 MB).
-      - name: AC-3 sample recordings (test only)
+      - &fate-ac3
+        name: AC-3 sample recordings (test only)
         run: |
           set -eu
           dir="$RUNNER_TEMP/fate-ac3"
@@ -149,6 +151,51 @@ jobs:
       - run: cargo clippy -p captare-media --features worker --all-targets --locked -- -D warnings
       - run: sh scripts/clippy-release.sh
       # Of Captare's own crates only the codecs are worth keeping: the others change every time.
+      - name: Leave Captare's own crates out of the cache
+        if: github.ref == 'refs/heads/main'
+        shell: bash
+        run: find target/debug/build -mindepth 1 -maxdepth 1 -name 'captare*' ! -name captare-codecs -exec rm -rf {} +
+
+  # macOS isn't supported yet (docs/development.md): this keeps its code building and its tests
+  # passing, with no package. It runs on the maintainer's MacBook, a fresh macOS VM for each job
+  # (GitHub's own Macs are scarce). Pull requests from other people's forks never run there.
+  mac-tests:
+    name: Tests (macOS)
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, cerno-mac]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: line-tables-only
+    steps:
+      # The codecs need CMake and Apple's command line tools (clang); on Apple Silicon their
+      # assembly needs no NASM.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          submodules: recursive
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: clippy
+      # Compiled dependencies and codecs of earlier runs on main; see "Caches" at the top.
+      - name: Codec sources' version
+        id: codecs
+        shell: bash
+        run: |
+          echo "key=$(git rev-parse HEAD:crates/captare-codecs HEAD:third_party/codecs | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
+          find crates/captare-codecs third_party/codecs -type f -exec touch -d 2020-01-01T00:00:00Z {} +
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          key: codecs-${{ steps.codecs.outputs.key }}
+          cache-workspace-crates: true
+          cache-bin: false
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+      # No reference FFmpeg here yet: the comparison tests and the text recognition test skip.
+      - *fate-aac
+      - *fate-ac3
+      - run: cargo build --locked -p captare-media --features worker --bin captare-media
+      - run: cargo test --workspace --locked
+      - run: cargo test -p captare-media --features worker --locked
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo clippy -p captare-media --features worker --all-targets --locked -- -D warnings
+      - run: sh scripts/clippy-release.sh
       - name: Leave Captare's own crates out of the cache
         if: github.ref == 'refs/heads/main'
         shell: bash
