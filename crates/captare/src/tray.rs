@@ -508,6 +508,7 @@ mod other {
 /// bars are dark).
 pub fn mono_color() -> [u8; 3] {
     const LIGHT: [u8; 3] = [0xfc, 0xfc, 0xfc];
+    #[cfg(any(target_os = "linux", windows))]
     const DARK: [u8; 3] = [0x23, 0x26, 0x29];
     #[cfg(target_os = "linux")]
     {
