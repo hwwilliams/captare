@@ -326,6 +326,12 @@ impl FolderWatcher {
                         continue;
                     }
                     let rename = match ev.kind {
+                        // FSEvents (macOS) doesn't pair the two sides of a rename: each comes on
+                        // its own as `Any`. The name that's gone is the old one, the one that's
+                        // there the new.
+                        EventKind::Modify(ModifyKind::Name(RenameMode::Any)) => {
+                            Some(if ev.paths.first().is_some_and(|p| std::fs::symlink_metadata(p).is_ok()) { RenameMode::To } else { RenameMode::From })
+                        }
                         EventKind::Modify(ModifyKind::Name(m)) => Some(m),
                         _ => None,
                     };
@@ -381,6 +387,8 @@ impl FolderWatcher {
                         if let Some(gone) = known.0.get_mut(&p) {
                             *gone = None;
                         } else if was_known {
+                            // Its creation may have come first, in the same batch.
+                            pending.remove(&p);
                             known.0.insert(p, None);
                         } else {
                             if !pending.contains_key(&p) {
