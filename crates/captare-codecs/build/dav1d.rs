@@ -89,6 +89,12 @@ pub fn build(t: &Target) {
     if asm_arm {
         h.push_str("#define AS_ARCH_LEVEL armv8.2-a\n#ifndef PIC\n#define PIC 3\n#endif\n");
     }
+    // Mach-O symbols start with an underscore; the assembly adds it with PREFIX (meson sets it
+    // only there).
+    let prefix = t.os == "macos";
+    if prefix {
+        h.push_str("#define PREFIX 1\n");
+    }
     if t.windows() {
         h.push_str("#define _WIN32_WINNT 0x0601\n#define UNICODE 1\n#define _UNICODE 1\n#define __USE_MINGW_ANSI_STDIO 1\n#define _CRT_DECLARE_NONSTDC_NAMES 1\n");
         if t.msvc() {
@@ -150,7 +156,10 @@ pub fn build(t: &Target) {
     if asm_x86 {
         std::fs::write(
             cfg.join("config.asm"),
-            "%define STACK_ALIGNMENT 16\n%define private_prefix dav1d\n%define ARCH_X86_64 1\n%define ARCH_X86_32 0\n%define PIC 1\n%define FORCE_VEX_ENCODING 0\n",
+            format!(
+                "%define STACK_ALIGNMENT 16\n%define private_prefix dav1d\n%define ARCH_X86_64 1\n%define ARCH_X86_32 0\n%define PIC 1\n%define FORCE_VEX_ENCODING 0\n{}",
+                if prefix { "%define PREFIX 1\n" } else { "" }
+            ),
         )
         .unwrap();
         let mut files: Vec<String> = X86.iter().map(|f| f.to_string()).collect();
