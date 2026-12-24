@@ -48,9 +48,10 @@ pub fn build(t: &Target) {
         on.push(("WIN32THREAD", "1"));
         16
     } else {
-        on.extend([("POSIXTHREAD", "1"), ("MALLOC_H", "1"), ("CPU_COUNT", "1"), ("SYNC_FETCH_AND_ADD", "1"), ("STRTOK_R", "1"), ("CLOCK_GETTIME", "1"), ("SYSCONF", "1"), ("MMAP", "1")]);
+        on.extend([("POSIXTHREAD", "1"), ("SYNC_FETCH_AND_ADD", "1"), ("STRTOK_R", "1"), ("CLOCK_GETTIME", "1"), ("SYSCONF", "1"), ("MMAP", "1")]);
+        // macOS has neither malloc.h nor CPU_COUNT.
         if t.os == "linux" {
-            on.extend([("GETAUXVAL", "1"), ("THP", "1")]);
+            on.extend([("MALLOC_H", "1"), ("CPU_COUNT", "1"), ("GETAUXVAL", "1"), ("THP", "1")]);
         }
         on.push(("VECTOREXT", "1"));
         if t.x86_64() { 64 } else { 16 }
