@@ -56,13 +56,15 @@ jobs:
         with:
           components: clippy
       # Compiled dependencies and codecs of earlier runs on main; see "Caches" at the top.
-      - name: Codec sources' version
+      - &codec-version
+        name: Codec sources' version
         id: codecs
         shell: bash
         run: |
           echo "key=$(git rev-parse HEAD:crates/captare-codecs HEAD:third_party/codecs | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
           find crates/captare-codecs third_party/codecs -type f -exec touch -d 2020-01-01T00:00:00Z {} +
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - &rust-cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           key: codecs-${{ steps.codecs.outputs.key }}
           cache-workspace-crates: true
@@ -150,20 +152,26 @@ jobs:
       - run: cargo clippy -p captare-media --features worker --all-targets --locked -- -D warnings
       - run: sh scripts/clippy-release.sh
       # Of Captare's own crates only the codecs are worth keeping: the others change every time.
-      - name: Leave Captare's own crates out of the cache
+      - &trim-cache
+        name: Leave Captare's own crates out of the cache
         if: github.ref == 'refs/heads/main'
         shell: bash
         run: find target/debug/build -mindepth 1 -maxdepth 1 -name 'captare*' ! -name captare-codecs -exec rm -rf {} +
 
   # macOS isn't supported yet (docs/development.md): this keeps its code building and its tests
   # passing, with no package. It runs on the maintainer's MacBook, a fresh macOS VM for each job
-  # (GitHub's own Macs are scarce). Pull requests from other people's forks never run there.
+  # (GitHub's own Macs are scarce), so only in the repository that has it.
+  # Pull requests from other people's forks skip it, but one can change this file and take that
+  # condition out. What keeps their code off the MacBook is the repository's setting that every
+  # outside contributor's run needs approval: read a change to this file before approving one.
   # The media helper (captare-media's worker feature) has no macOS reader yet, so it is left
   # out; the tests that need it skip.
   mac-tests:
     name: Tests (macOS)
-    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    if: github.repository == 'hwwilliams/captare' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, cerno-mac]
+    # About 15 minutes without a cache. A test that hangs mustn't hold the only Mac for hours.
+    timeout-minutes: 60
     env:
       CARGO_PROFILE_DEV_DEBUG: line-tables-only
     steps:
@@ -176,34 +184,16 @@ jobs:
         with:
           components: clippy
       # Compiled dependencies and codecs of earlier runs on main; see "Caches" at the top.
-      - name: Codec sources' version
-        id: codecs
-        shell: bash
-        run: |
-          echo "key=$(git rev-parse HEAD:crates/captare-codecs HEAD:third_party/codecs | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
-          find crates/captare-codecs third_party/codecs -type f -exec touch -d 2020-01-01T00:00:00Z {} +
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: codecs-${{ steps.codecs.outputs.key }}
-          cache-workspace-crates: true
-          cache-bin: false
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - *codec-version
+      - *rust-cache
       # No reference FFmpeg here yet: the comparison tests and the text recognition test skip.
       # The AC-3 recordings aren't fetched: their one test needs that and the media helper.
       - *fate-aac
       # Every crate's tests, even after one fails: a failure on a Mac is often about the Mac.
       - run: cargo test --workspace --locked --no-fail-fast
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      # What scripts/clippy-release.sh checks, without the media helper.
-      - name: Clippy as a release build sees the code
-        run: |
-          set --
-          for crate in crates/*/; do set -- "$@" --config "profile.dev.package.$(basename "$crate").debug-assertions=false"; done
-          cargo clippy --workspace --bins --lib --locked "$@" -- -D warnings
-      - name: Leave Captare's own crates out of the cache
-        if: github.ref == 'refs/heads/main'
-        shell: bash
-        run: find target/debug/build -mindepth 1 -maxdepth 1 -name 'captare*' ! -name captare-codecs -exec rm -rf {} +
+      - run: sh scripts/clippy-release.sh
+      - *trim-cache
 
   arch:
     name: Package (Arch)
@@ -425,18 +415,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       - *nasm
       # Compiled dependencies and codecs of earlier runs on main; see "Caches" at the top.
-      - name: Codec sources' version
-        id: codecs
-        shell: bash
-        run: |
-          echo "key=$(git rev-parse HEAD:crates/captare-codecs HEAD:third_party/codecs | sha256sum | cut -c1-16)" >> "$GITHUB_OUTPUT"
-          find crates/captare-codecs third_party/codecs -type f -exec touch -d 2020-01-01T00:00:00Z {} +
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-        with:
-          key: codecs-${{ steps.codecs.outputs.key }}
-          cache-workspace-crates: true
-          cache-bin: false
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+      - *codec-version
+      - *rust-cache
       # TEST ONLY, never shipped: a reference ffmpeg that the tests comparing captare-media
       # with FFmpeg run (CAPTARE_REF_FFMPEG; they skip without it). A fixed build, checked
       # by its SHA-256.
@@ -539,10 +519,7 @@ jobs:
           cargo test -p captare-media --features worker --locked --no-fail-fast
           if ($workspace -ne 0 -or $LASTEXITCODE -ne 0) { throw "tests failed" }
       # Of Captare's own crates only the codecs are worth keeping: the others change every time.
-      - name: Leave Captare's own crates out of the cache
-        if: github.ref == 'refs/heads/main'
-        shell: bash
-        run: find target/debug/build -mindepth 1 -maxdepth 1 -name 'captare*' ! -name captare-codecs -exec rm -rf {} +
+      - *trim-cache
 
   # ---- Install each package on a clean system and start it ----
 
