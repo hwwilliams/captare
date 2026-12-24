@@ -62,7 +62,11 @@ pub fn build(t: &Target) {
         }
     }
     if asm_arm {
-        on.extend([("AARCH64", "1"), ("NEON", "1"), ("AS_FUNC", "1")]);
+        on.extend([("AARCH64", "1"), ("NEON", "1")]);
+        // configure's check: GNU as takes `.func`, clang's assembler (Apple's too) doesn't.
+        if !c_build(t).get_compiler().is_like_clang() {
+            on.push(("AS_FUNC", "1"));
+        }
     }
 
     let mut config = String::new();
@@ -77,6 +81,10 @@ pub fn build(t: &Target) {
     writeln!(config, "#define ARCH_{arch} 1").unwrap();
     writeln!(config, "#define SYS_{} 1", if t.windows() { "WINDOWS" } else if t.os == "macos" { "MACOSX" } else { "LINUX" }).unwrap();
     writeln!(config, "#define STACK_ALIGNMENT {stack_alignment}").unwrap();
+    if asm_arm {
+        // The base level configure starts from; the extensions above it (dotprod, i8mm, SVE) are off.
+        config.push_str("#define AS_ARCH_LEVEL armv8-a\n");
+    }
     for h in HAVE {
         let v = on.iter().find(|(k, _)| k == h).map(|(_, v)| *v).unwrap_or("0");
         writeln!(config, "#define HAVE_{h} {v}").unwrap();
@@ -121,6 +129,10 @@ pub fn build(t: &Target) {
     // The bit-depth templated files go into a build of their own (they need BIT_DEPTH).
     let mut bx = b.clone();
     bx.define("HIGH_BIT_DEPTH", "0").define("BIT_DEPTH", "8");
+    if asm_arm && t.os == "macos" {
+        // Mach-O symbols start with an underscore; the assembly adds it with PREFIX.
+        bx.define("PREFIX", None);
+    }
     let mut srcs_x: Vec<&str> = SRCS_X.to_vec();
     if asm_x86 {
         srcs_x.push("common/x86/predict-c.c");
@@ -166,6 +178,9 @@ pub fn build(t: &Target) {
         ];
         if !t.windows() {
             flags.push("-DPIC".into());
+        }
+        if t.os == "macos" {
+            flags.push("-DPREFIX".into());
         }
         let mut files: Vec<(std::path::PathBuf, Vec<String>)> = vec![(x86.join("cpu-a.asm"), vec![])];
         for f in ASM_X86_64 {
