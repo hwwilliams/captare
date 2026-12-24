@@ -445,8 +445,7 @@ pub fn start_hotkeys(cx: &mut App) {
         }
     })
     .detach();
-    // Registration may block on a portal dialog; do it off the UI thread.
-    let task = cx.background_spawn(async move {
+    let start = move || {
         captare_capture::hotkeys::HotkeyManager::start_with_changes(
             backend,
             bindings,
@@ -457,7 +456,13 @@ pub fn start_hotkeys(cx: &mut App) {
                 let _ = changes_tx.send_blocking(changes);
             },
         )
-    });
+    };
+    // Registration may block on a portal dialog; do it off the UI thread. macOS only takes
+    // hotkeys from that thread, and never waits.
+    #[cfg(not(target_os = "macos"))]
+    let task = cx.background_spawn(async move { start() });
+    #[cfg(target_os = "macos")]
+    let task = gpui::Task::ready(start());
     cx.spawn(async move |cx| match task.await {
         Ok(m) => cx.update(|cx| {
             let g = &AppState::config(cx).general;
