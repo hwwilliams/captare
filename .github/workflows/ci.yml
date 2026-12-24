@@ -159,6 +159,8 @@ jobs:
   # macOS isn't supported yet (docs/development.md): this keeps its code building and its tests
   # passing, with no package. It runs on the maintainer's MacBook, a fresh macOS VM for each job
   # (GitHub's own Macs are scarce). Pull requests from other people's forks never run there.
+  # The media helper (captare-media's worker feature) has no macOS reader yet, so it is left
+  # out; the tests that need it skip.
   mac-tests:
     name: Tests (macOS)
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -190,12 +192,14 @@ jobs:
       # No reference FFmpeg here yet: the comparison tests and the text recognition test skip.
       - *fate-aac
       - *fate-ac3
-      - run: cargo build --locked -p captare-media --features worker --bin captare-media
       - run: cargo test --workspace --locked
-      - run: cargo test -p captare-media --features worker --locked
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - run: cargo clippy -p captare-media --features worker --all-targets --locked -- -D warnings
-      - run: sh scripts/clippy-release.sh
+      # What scripts/clippy-release.sh checks, without the media helper.
+      - name: Clippy as a release build sees the code
+        run: |
+          set --
+          for crate in crates/*/; do set -- "$@" --config "profile.dev.package.$(basename "$crate").debug-assertions=false"; done
+          cargo clippy --workspace --bins --lib --locked "$@" -- -D warnings
       - name: Leave Captare's own crates out of the cache
         if: github.ref == 'refs/heads/main'
         shell: bash
