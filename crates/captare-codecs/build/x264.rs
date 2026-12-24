@@ -85,6 +85,10 @@ pub fn build(t: &Target) {
     if asm_arm {
         // The base level configure starts from; the extensions above it (dotprod, i8mm, SVE) are off.
         config.push_str("#define AS_ARCH_LEVEL armv8-a\n");
+        if t.os == "macos" {
+            // Mach-O symbols start with an underscore; the assembly adds it with PREFIX.
+            config.push_str("#define PREFIX 1\n");
+        }
     }
     for h in HAVE {
         let v = on.iter().find(|(k, _)| k == h).map(|(_, v)| *v).unwrap_or("0");
@@ -130,10 +134,6 @@ pub fn build(t: &Target) {
     // The bit-depth templated files go into a build of their own (they need BIT_DEPTH).
     let mut bx = b.clone();
     bx.define("HIGH_BIT_DEPTH", "0").define("BIT_DEPTH", "8");
-    if asm_arm && t.os == "macos" {
-        // Mach-O symbols start with an underscore; the assembly adds it with PREFIX.
-        bx.define("PREFIX", None);
-    }
     let mut srcs_x: Vec<&str> = SRCS_X.to_vec();
     if asm_x86 {
         srcs_x.push("common/x86/predict-c.c");

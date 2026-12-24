@@ -118,8 +118,7 @@ jobs:
           EOF
           echo "CAPTARE_FATE_AAC=$dir" >> "$GITHUB_ENV"
       # The same for its AC-3 and E-AC-3 recordings (CAPTARE_FATE_AC3, 2.7 MB).
-      - &fate-ac3
-        name: AC-3 sample recordings (test only)
+      - name: AC-3 sample recordings (test only)
         run: |
           set -eu
           dir="$RUNNER_TEMP/fate-ac3"
@@ -190,8 +189,8 @@ jobs:
           cache-bin: false
           save-if: ${{ github.ref == 'refs/heads/main' }}
       # No reference FFmpeg here yet: the comparison tests and the text recognition test skip.
+      # The AC-3 recordings aren't fetched: their one test needs that and the media helper.
       - *fate-aac
-      - *fate-ac3
       # Every crate's tests, even after one fails: a failure on a Mac is often about the Mac.
       - run: cargo test --workspace --locked --no-fail-fast
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
