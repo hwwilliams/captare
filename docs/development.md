@@ -334,8 +334,8 @@ request:
 
 The tests and the Windows package reuse the dependencies and codecs compiled by the last run
 on `main`, so only what changed is compiled again. The packages of a release are always
-compiled from scratch. Outside a release the Windows package is also optimised less, which
-compiles much faster, so it is a bit larger and slower than the released one.
+compiled from scratch. Outside a release the Windows package is also optimised less: it
+compiles much faster, but is a bit larger and slower than the released one.
 
 Each package is kept as a download on the run's page, so you can try a pull request's
 build without building it yourself.
