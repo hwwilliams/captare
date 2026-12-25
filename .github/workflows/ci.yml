@@ -173,11 +173,13 @@ jobs:
   # Pull requests from other people's forks skip it, but one can change this file and take that
   # condition out. What keeps their code off the MacBook is the repository's setting that every
   # outside contributor's run needs approval: read a change to this file before approving one.
+  # A release build leaves it out too: a release has nothing for macOS, and would wait for as
+  # long as the MacBook is off.
   # The media helper (captare-media's worker feature) has no macOS reader yet, so it is left
   # out; the tests that need it skip.
   mac-tests:
     name: Tests (macOS)
-    if: github.repository == 'hwwilliams/captare' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    if: github.repository == 'hwwilliams/captare' && github.event_name != 'workflow_dispatch' && !startsWith(github.ref, 'refs/tags/') && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: [self-hosted, cerno-mac]
     # About 15 minutes without a cache. A test that hangs mustn't hold the only Mac for hours.
     timeout-minutes: 60
