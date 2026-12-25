@@ -185,8 +185,15 @@ mod tests {
     /// A moved tag must not change what a signed release is built with.
     #[test]
     fn ci_actions_are_pinned_to_a_commit() {
-        let ci = concat!(include_str!("../../../.github/workflows/ci.yml"), "\n", include_str!("../../../.github/workflows/release.yml"));
-        // A workflow of this repository ("./…") comes from the same commit.
+        let ci = [
+            include_str!("../../../.github/workflows/ci.yml"),
+            include_str!("../../../.github/workflows/release.yml"),
+            include_str!("../../../.github/workflows/macos.yml"),
+            include_str!("../../../.github/actions/rust-cache/action.yml"),
+            include_str!("../../../.github/actions/test-samples/action.yml"),
+        ]
+        .join("\n");
+        // A workflow or action of this repository ("./…") comes from the same commit.
         let uses: Vec<&str> = ci.lines().filter_map(|l| l.trim().trim_start_matches("- ").strip_prefix("uses: ")).filter(|u| !u.starts_with("./")).collect();
         assert!(uses.len() > 10);
         for u in uses {
