@@ -336,7 +336,9 @@ request:
 
 The tests and the Windows package reuse the dependencies and codecs compiled by the last run
 on `main`, so only what changed is compiled again. The packages of a release are always
-compiled from scratch.
+compiled from scratch. Outside a release the Windows package is also optimised less: it
+compiles much faster, but is a bit larger and slower than the released one. A run started by
+hand (`gh workflow run ci.yml --ref main`) builds it exactly as a release does.
 
 Each package is kept as a download on the run's page, so you can try a pull request's
 build without building it yourself.
@@ -348,8 +350,9 @@ the update window, and CI uses a version's section as its release notes.
 To publish a release, rename `## Unreleased` to `## VERSION - DATE` and set the version in
 `Cargo.toml`, `packaging/rpm/captare.spec`
 (with a changelog entry), `packaging/arch/PKGBUILD`, `packaging/arch/local/PKGBUILD`,
-and `packaging/windows/captare.iss`, then push a tag such
-as `v0.2.0`. When every check passes, CI publishes all packages, a `SHA256SUMS.txt` and
+and `packaging/windows/captare.iss`. Start CI by hand on that commit (see above) to try the
+Windows package as a release builds it. Once it passes, push a tag such as `v0.2.0`.
+When every check passes, CI publishes all packages, a `SHA256SUMS.txt` and
 two signatures of it on the Releases page: `SHA256SUMS.txt.sig` (Ed25519, from the
 `UPDATE_SIGNING_KEY` repository secret, a PEM private key) and `SHA256SUMS.txt.mldsa.sig`
 (ML-DSA-65, post-quantum, from the `UPDATE_SIGNING_KEY_MLDSA` secret, a hex seed, signed
