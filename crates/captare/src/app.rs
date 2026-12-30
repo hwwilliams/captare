@@ -44,6 +44,25 @@ fn text_field_bindings() -> Vec<gpui::KeyBinding> {
         .collect()
 }
 
+/// No Dock icon until a window opens, and what macOS asks a running app to do.
+#[cfg(target_os = "macos")]
+fn mac_events(application: gpui::Application, commands: &Commands) -> gpui::Application {
+    let application = application.with_activation_policy(gpui::ActivationPolicy::Accessory);
+    // Opened again while it runs: show the main window, unless a window is there already.
+    application.on_reopen(|cx| {
+        if !ui::mac_app::has_windows() {
+            AppState::get(cx).commands.send(Command::ShowMain { page: None });
+        }
+    });
+    let commands = commands.clone();
+    application.on_open_urls(move |urls| {
+        for path in ui::mac_app::paths(&urls) {
+            commands.send(Command::EditImage { path });
+        }
+    });
+    application
+}
+
 /// Run the app (tray, hotkeys, IPC). `background`: never open the main window on start.
 /// `replace`: another instance may still run (only for the log). The caller has claimed the
 /// instance (see [`crate::ipc::claim`]).
@@ -63,8 +82,13 @@ pub fn run(initial: Option<Command>, background: bool, replace: bool) {
 
     // Graphics card or CPU Only: the platform layer needs it before it is created.
     crate::render::apply();
-    gpui_platform::application().with_assets(ui::widgets::Assets).with_quit_mode(QuitMode::Explicit).run(move |cx: &mut App| {
+    let application = gpui_platform::application().with_assets(ui::widgets::Assets).with_quit_mode(QuitMode::Explicit);
+    #[cfg(target_os = "macos")]
+    let application = mac_events(application, &commands);
+    application.run(move |cx: &mut App| {
         cx.bind_keys(text_field_bindings());
+        #[cfg(target_os = "macos")]
+        ui::mac_app::setup(cx);
 
         let had_settings = captare_core::paths::config_file().exists();
         let config = Config::load();

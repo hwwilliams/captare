@@ -16,6 +16,8 @@ pub mod file_exists;
 pub mod entry_menu;
 pub mod history_window;
 pub mod keys;
+#[cfg(target_os = "macos")]
+pub mod mac_app;
 pub mod main_window;
 pub mod menu;
 pub mod motion;

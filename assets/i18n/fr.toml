@@ -3071,6 +3071,18 @@
 # crates/captare/src/ui/history_window/views.rs
 "Moved or Deleted" = "Déplacées ou supprimées"
 
+# crates/captare/src/ui/mac_app.rs
+"Settings…" = "Réglages…"
+
+# crates/captare/src/ui/mac_app.rs
+"Hide Captare" = "Masquer Captare"
+
+# crates/captare/src/ui/mac_app.rs
+"Cut" = "Couper"
+
+# crates/captare/src/ui/mac_app.rs
+"Close Window" = "Fermer la fenêtre"
+
 # crates/captare/src/ui/main_window/history.rs
 "the link leads to a web page, not to the file itself" = "le lien mène à une page web, pas au fichier lui-même"
 

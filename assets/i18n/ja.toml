@@ -3072,6 +3072,18 @@
 # crates/captare/src/ui/history_window/views.rs
 "Moved or Deleted" = "移動または削除済み"
 
+# crates/captare/src/ui/mac_app.rs
+"Settings…" = "設定…"
+
+# crates/captare/src/ui/mac_app.rs
+"Hide Captare" = "Captare を隠す"
+
+# crates/captare/src/ui/mac_app.rs
+"Cut" = "切り取り"
+
+# crates/captare/src/ui/mac_app.rs
+"Close Window" = "ウインドウを閉じる"
+
 # crates/captare/src/ui/main_window/history.rs
 "the link leads to a web page, not to the file itself" = "リンク先はファイルではなくウェブページです"
 
