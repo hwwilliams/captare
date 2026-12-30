@@ -328,7 +328,7 @@ impl Uploader for Seafile {
         if let Some(e) = no_link {
             r.warn("creating the share link failed", &e);
         }
-        // Seafile renames on a clash ("shot (1).png"): the archive finds the file by this.
+        // Seafile renames on a clash ("shot (1).png"): this is the name it has there.
         r.remote_name = Some(stored);
         r.updated_secrets = updated;
         Ok(r)

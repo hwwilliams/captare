@@ -62,14 +62,14 @@ fn folder_option(id: &str) -> &'static str {
     }
 }
 
-/// The folder Captare uploads to on `id` (the fixed part of its folder option), where the
-/// walk starts. `""` is the destination's root.
+/// The folder Captare uploads to on `id` (the fixed part of its folder option), where
+/// backups go. `""` is the destination's root.
 pub(crate) fn start_folder(id: &str, options: &toml::Table) -> String {
     let v = options.get(folder_option(id)).and_then(|v| v.as_str()).unwrap_or("").trim().to_string();
     if service(id) == "google_drive" {
         return v;
     }
-    // Folder templates (`shots/%y/%mo`) start walking at their fixed part.
+    // Of a folder template (`shots/%y/%mo`), only the fixed part.
     let fixed = match v.find('%') {
         Some(i) => v[..i].rsplit_once('/').map(|(a, _)| a.to_string()).unwrap_or_default(),
         None => v,

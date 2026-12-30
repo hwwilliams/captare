@@ -352,7 +352,7 @@ pub struct UploadResult {
     #[serde(default)]
     pub updated_secrets: Vec<(String, String)>,
     /// The file's name on the destination (after renaming and sanitizing), so files
-    /// uploaded without a link can still be found there (the archive matches on it).
+    /// uploaded without a link can still be found there.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub remote_name: Option<String>,
     /// The file is stored, but a later step failed (no share link, an unusable link).
