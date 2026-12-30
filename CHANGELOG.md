@@ -13,6 +13,13 @@ About page and, when there is an update, in the update window.
 - AI models that their providers have retired, or are about to, are no longer in the built-in
   model lists
 
+### Fixed
+
+- A pinned image no longer shrinks, or with Ctrl gets more transparent, when you scroll
+  sideways, scroll with Shift held or end a touchpad scroll
+- The pixel art editor no longer zooms out on those scrolls with Ctrl held
+- Shift+scroll moves the image sideways in the image editor again (Windows, Linux)
+
 ## 0.1.48 - 2026-12-29
 
 ### Fixed
