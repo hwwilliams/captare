@@ -74,6 +74,12 @@ fn windows_ocr_languages() -> &'static [(String, String)] {
     L.get_or_init(captare_tools::ocr_windows::languages)
 }
 
+/// Apple Vision's language codes, asked once.
+fn vision_languages() -> &'static [String] {
+    static L: std::sync::OnceLock<Vec<String>> = std::sync::OnceLock::new();
+    L.get_or_init(captare_tools::ocr_vision::languages)
+}
+
 /// Common region sizes offered as Alt-snap presets (custom ones can be set in the config).
 const SNAP_PRESETS: &[[u32; 2]] = &[[640, 480], [800, 600], [1024, 768], [1280, 720], [1366, 768], [1600, 900], [1920, 1080], [2560, 1440], [1080, 1080], [1080, 1920]];
 
@@ -1387,6 +1393,27 @@ impl TaskWindow {
                     self.choose("ocr-win-lang", &opts, &o.windows_language, G, |c, v| c.ocr.windows_language = v, t),
                     t,
                 ));
+            }
+        }
+        if captare_tools::ocr_vision::available() {
+            d = d.child(row(
+                tr("Recognizer"),
+                Some(tr("Apple Vision is built in; Tesseract must be installed and knows more languages")),
+                self.choose("ocr-engine", &[(OcrEngine::Auto, tr("Automatic")), (OcrEngine::Vision, "Apple Vision"), (OcrEngine::Tesseract, "Tesseract")], &o.engine, G, |c, v| c.ocr.engine = v, t),
+                t,
+            ));
+            if captare_tools::ocr::resolve(o.engine) == OcrEngine::Vision {
+                let langs = self.text("ocr-vision-langs", o.vision_languages.clone(), "en-US", G, |c, v| c.ocr.vision_languages = v, window, cx);
+                let known = vision_languages();
+                let unknown = captare_tools::ocr_vision::codes(&o.vision_languages).iter().any(|c| !known.iter().any(|k| k == c));
+                d = d
+                    .child(row(
+                        tr("OCR Languages"),
+                        Some(if unknown { tr("Invalid: use codes from the list below") } else { tr("Codes joined with commas, e.g. en-US,de-DE. Empty: detected automatically") }),
+                        div().w(px(300.0)).max_w_full().child(langs),
+                        t,
+                    ))
+                    .child(div().pb_2().text_xs().text_color(t.text_muted).child(known.join(", ")));
             }
         }
         if captare_tools::ocr::resolve(o.engine) == OcrEngine::Tesseract {

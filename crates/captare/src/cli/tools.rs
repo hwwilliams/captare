@@ -117,7 +117,7 @@ fn grab_screen() -> anyhow::Result<Vec<captare_capture::MonitorShot>> {
 }
 
 pub fn ocr(a: &OcrArgs, out: Out) -> anyhow::Result<()> {
-    let config = load_config()?;
+    let mut config = load_config()?;
     if !captare_tools::ocr::engine_available(config.ocr.engine) {
         bail!("no text recognizer: install tesseract, or on Windows add an OCR language (Settings > Time & language)");
     }
@@ -131,15 +131,24 @@ pub fn ocr(a: &OcrArgs, out: Out) -> anyhow::Result<()> {
         }
         (None, false) => read_image(Path::new("-"))?,
     };
+    use captare_core::config::OcrEngine;
+    let engine = captare_tools::ocr::resolve(config.ocr.engine);
+    // Apple Vision has codes of its own, and checks them when it reads.
+    if engine == OcrEngine::Vision && let Some(lang) = &a.lang {
+        config.ocr.vision_languages = lang.clone();
+    }
     let langs = a.lang.clone().unwrap_or(config.ocr.languages.clone());
-    if !captare_tools::ocr::valid_languages(&langs) {
+    if engine != OcrEngine::Vision && !captare_tools::ocr::valid_languages(&langs) {
         return Err(usage(format!("invalid language list `{langs}` (e.g. eng or eng+deu)")));
     }
     let text = captare_tools::ocr::recognize(&img, &config.ocr, &langs, a.single_line || config.ocr.single_line)?;
     log::info!("text recognized in {}×{}: {} characters", img.width(), img.height(), text.chars().count());
     if out.json {
-        let windows = captare_tools::ocr::resolve(config.ocr.engine) == captare_core::config::OcrEngine::Windows;
-        let (engine, languages) = if windows { ("windows", config.ocr.windows_language.clone()) } else { ("tesseract", langs) };
+        let (engine, languages) = match engine {
+            OcrEngine::Windows => ("windows", config.ocr.windows_language.clone()),
+            OcrEngine::Vision => ("vision", config.ocr.vision_languages.clone()),
+            _ => ("tesseract", langs),
+        };
         out.json(&json!({ "text": text, "engine": engine, "languages": languages }));
     } else if !text.is_empty() {
         out.line(text);

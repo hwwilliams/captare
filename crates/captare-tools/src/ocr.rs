@@ -1,4 +1,4 @@
-//! Text recognition via the `tesseract` CLI.
+//! Text recognition: the system's recognizer on Windows and macOS, or the `tesseract` CLI.
 
 use std::time::Duration;
 
@@ -37,12 +37,15 @@ pub fn valid_languages(s: &str) -> bool {
         })
 }
 
-/// The recognizer `choice` stands for here: Auto takes Windows OCR when it has a
-/// language, else Tesseract.
+/// The recognizer `choice` stands for here: Auto takes Apple Vision on macOS, Windows OCR
+/// when it has a language, else Tesseract.
 pub fn resolve(choice: captare_core::config::OcrEngine) -> captare_core::config::OcrEngine {
     use captare_core::config::OcrEngine as E;
     match choice {
+        E::Auto if crate::ocr_vision::available() => E::Vision,
         E::Auto if crate::ocr_windows::available() => E::Windows,
+        // Settings brought over from a Mac.
+        E::Vision if !crate::ocr_vision::available() => E::Tesseract,
         E::Auto => E::Tesseract,
         e => e,
     }
@@ -52,6 +55,7 @@ pub fn resolve(choice: captare_core::config::OcrEngine) -> captare_core::config:
 pub fn engine_available(choice: captare_core::config::OcrEngine) -> bool {
     match resolve(choice) {
         captare_core::config::OcrEngine::Windows => crate::ocr_windows::available(),
+        captare_core::config::OcrEngine::Vision => crate::ocr_vision::available(),
         _ => is_available(),
     }
 }
@@ -91,6 +95,7 @@ pub fn read(img: &image::RgbaImage, settings: &captare_core::config::OcrSettings
     log::debug!("text recognition of {}×{} with {engine:?} (setting {:?})", img.width(), img.height(), settings.engine);
     let lines = match engine {
         captare_core::config::OcrEngine::Windows => crate::ocr_windows::read(img, &settings.windows_language),
+        captare_core::config::OcrEngine::Vision => crate::ocr_vision::read(img, &settings.vision_languages),
         _ => {
             let mut png = Vec::new();
             image::DynamicImage::ImageRgba8(img.clone()).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)?;
@@ -133,10 +138,15 @@ fn table(tsv: &str) -> Vec<Line> {
 pub fn recognize(img: &image::RgbaImage, settings: &captare_core::config::OcrSettings, languages: &str, single_line: bool) -> Result<String> {
     let start = std::time::Instant::now();
     let engine = resolve(settings.engine);
-    let language = if engine == captare_core::config::OcrEngine::Windows { &settings.windows_language } else { languages };
+    let language = match engine {
+        captare_core::config::OcrEngine::Windows => &settings.windows_language,
+        captare_core::config::OcrEngine::Vision => &settings.vision_languages,
+        _ => languages,
+    };
     log::debug!("text recognition of {}×{} with {engine:?} (setting {:?}), language {language:?}", img.width(), img.height(), settings.engine);
     let text = match engine {
         captare_core::config::OcrEngine::Windows => crate::ocr_windows::recognize(img, &settings.windows_language, single_line),
+        captare_core::config::OcrEngine::Vision => crate::ocr_vision::read(img, &settings.vision_languages).map(|l| text_of(&l, single_line)),
         _ => {
             let mut png = Vec::new();
             image::DynamicImage::ImageRgba8(img.clone()).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)?;

@@ -4706,6 +4706,9 @@
 "No text recognizer is available. Install Tesseract, or a language with text recognition in Windows." = "No text recognizer is available. Install Tesseract, or a language with text recognition in Windows."
 
 # crates/captare/src/ui/main_window/pages/settings.rs
+"No text recognizer is available. Install Tesseract." = "No text recognizer is available. Install Tesseract."
+
+# crates/captare/src/ui/main_window/pages/settings.rs
 "Note Program and Window Title" = "Note Program and Window Title"
 
 # crates/captare/src/ui/main_window/pages/settings.rs
@@ -6750,6 +6753,15 @@
 
 # crates/captare/src/ui/task_settings/pages.rs
 "My Languages: those of your Windows profile. More: Settings > Time & language > Language & region" = "My Languages: those of your Windows profile. More: Settings > Time & language > Language & region"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Apple Vision is built in; Tesseract must be installed and knows more languages" = "Apple Vision is built in; Tesseract must be installed and knows more languages"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Invalid: use codes from the list below" = "Invalid: use codes from the list below"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Codes joined with commas, e.g. en-US,de-DE. Empty: detected automatically" = "Codes joined with commas, e.g. en-US,de-DE. Empty: detected automatically"
 
 # crates/captare/src/ui/task_settings/pages.rs
 "Tesseract is not installed" = "Tesseract is not installed"

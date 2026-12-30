@@ -12,6 +12,7 @@ pub mod hash;
 pub mod indexer;
 pub mod monitor_test;
 pub mod ocr;
+pub mod ocr_vision;
 pub mod ocr_windows;
 pub mod ping;
 pub mod playback;
