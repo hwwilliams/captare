@@ -117,7 +117,6 @@ pub(crate) fn action_icon(a: &HotkeyAction) -> &'static str {
         A::ImageMetadata => "info",
         A::StripMetadata => "clear",
         A::BackgroundRemover => "eraser",
-        A::PixelEditor => "pixelate",
         A::AnimatedGifMaker => "gif",
         A::AnimatedGifTrimmer | A::VideoTrimmer => "cut",
         A::VideoPlayer => "play",

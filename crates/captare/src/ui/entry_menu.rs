@@ -470,7 +470,6 @@ pub fn items(entries: Vec<HistoryEntry>, manage: Vec<MenuItem>, delete: Vec<Menu
     let extra = |label: &str, ic: &'static str, tool: ExtraTool, f: Vec<PathBuf>| MenuItem::action(label.to_string(), move |_, cx| crate::ui::tools_extra::open_files(tool, f.clone(), cx)).icon(ic);
     if let Some(p) = &single_picture {
         out.push(more(tr("Photo Editor"), "image", MoreTool::PhotoEditor, p.clone()));
-        out.push(more(tr("Pixel Editor"), "grid", MoreTool::PixelEditor, p.clone()));
     }
     if !pics.is_empty() {
         out.push(extra(if one.is_some() { tr("Resize Image") } else { tr("Resize Images") }, "fit", ExtraTool::ImageResizer, pics.clone()));

@@ -100,7 +100,7 @@
 # crates/captare/src/app.rs, crates/captare/src/pipeline.rs, crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/tools_more.rs, crates/captare/src/unsent.rs
 "Discard" = "Отбросить"
 
-# crates/captare/src/app.rs, crates/captare/src/pipeline.rs, crates/captare/src/remote_manage.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/debug.rs, crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/history_window/links.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/backup.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/same_names.rs, crates/captare/src/ui/scroll_capture.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_more.rs, crates/captare/src/ui/tools_remote/browser.rs, crates/captare/src/ui/uploader_prompt.rs, crates/captare/src/unsent.rs
+# crates/captare/src/app.rs, crates/captare/src/pipeline.rs, crates/captare/src/remote_manage.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/debug.rs, crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/history_window/links.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/backup.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/same_names.rs, crates/captare/src/ui/scroll_capture.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more.rs, crates/captare/src/ui/tools_remote/browser.rs, crates/captare/src/ui/uploader_prompt.rs, crates/captare/src/unsent.rs
 "Cancel" = "Отмена"
 
 # crates/captare/src/app.rs
@@ -117,6 +117,9 @@
 
 # crates/captare/src/app.rs
 "Uploads stopped" = "Загрузки остановлены"
+
+# crates/captare/src/app.rs
+"This tool was removed from Captare." = "Этот инструмент удалён из Captare."
 
 # crates/captare/src/app.rs
 "Cannot open the screenshots folder" = "Не удаётся открыть папку снимков экрана"
@@ -609,9 +612,6 @@
 "Photo Editor…" = "Фоторедактор…"
 
 # crates/captare/src/menu_model.rs
-"Pixel Editor…" = "Пиксельный редактор…"
-
-# crates/captare/src/menu_model.rs
 "Image Metadata…" = "Метаданные изображения…"
 
 # crates/captare/src/menu_model.rs
@@ -1028,7 +1028,7 @@
 # crates/captare/src/remote_manage.rs
 "The entry stays in History, with its file on this computer." = "Запись останется в Истории, а её файл — на этом компьютере."
 
-# crates/captare/src/remote_manage.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/browser.rs
+# crates/captare/src/remote_manage.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Delete" = "Удалить"
 
 # crates/captare/src/remote_manage.rs
@@ -1151,7 +1151,7 @@
 # crates/captare/src/ui/archive_window.rs
 "Extracting {name}…" = "Извлечение {name}…"
 
-# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs
 "Saved {path}" = "Сохранено: {path}"
 
 # crates/captare/src/ui/archive_window.rs
@@ -1268,7 +1268,7 @@
 # crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/history_window/mod.rs, crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/pages/custom_uploader_form.rs, crates/captare/src/ui/task_settings/actions.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Name" = "Имя"
 
-# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/history_window/mod.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/task_settings/mod.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/ops.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/browser.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/history_window/mod.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/task_settings/mod.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/ops.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_remote/browser.rs, captare-core: image effect parameter (Image Effects)
 "Size" = "Размер"
 
 # crates/captare/src/ui/archive_window.rs
@@ -1295,7 +1295,7 @@
 # crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/pin.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/ruler.rs
 "Close (Esc)" = "Закрыть (Esc)"
 
-# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/settings.rs
 "Preview" = "Предпросмотр"
 
 # crates/captare/src/ui/archive_window.rs
@@ -1470,7 +1470,7 @@
 # crates/captare/src/ui/debug.rs, crates/captare/src/ui/tools_extra/panels.rs
 "Save…" = "Сохранить…"
 
-# crates/captare/src/ui/debug.rs, crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools/recognized.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/analyze.rs
+# crates/captare/src/ui/debug.rs, crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools/recognized.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_remote/analyze.rs
 "Copy" = "Копировать"
 
 # crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/uploader_prompt.rs
@@ -1479,10 +1479,10 @@
 # crates/captare/src/ui/drag_out.rs
 "The file is missing" = "Файл отсутствует"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs
 "Transparent" = "Прозрачный"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/mod.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-tools: monitor test color (Monitor Test)
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/mod.rs, captare-tools: monitor test color (Monitor Test)
 "White" = "Белый"
 
 # crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/mod.rs, captare-tools: monitor test color (Monitor Test)
@@ -1539,10 +1539,10 @@
 # crates/captare/src/ui/editor/dialogs.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
 "Scale" = "Масштаб"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools_extra/ui.rs, captare-core: ImageEffect::name (Image Effects)
 "Resize" = "Изменить размер"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/dialogs.rs
 "Canvas Size" = "Размер холста"
 
 # crates/captare/src/ui/editor/dialogs.rs
@@ -1560,7 +1560,7 @@
 # crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/tools/options.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
 "Left" = "Слева"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
 "Background" = "Фон"
 
 # crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/effects.rs
@@ -1569,7 +1569,7 @@
 # crates/captare/src/ui/editor/dialogs.rs
 "New Image" = "Новое изображение"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/browser.rs
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Create" = "Создать"
 
 # crates/captare/src/ui/editor/edit.rs, crates/captare/src/ui/overlay/annotate.rs
@@ -1635,7 +1635,7 @@
 # crates/captare/src/ui/editor/menus.rs
 "New Image…" = "Новое изображение…"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/analyze.rs
+# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_remote/analyze.rs
 "Open Image…" = "Открыть изображение…"
 
 # crates/captare/src/ui/editor/menus.rs
@@ -1653,7 +1653,7 @@
 # crates/captare/src/ui/editor/menus.rs
 "Image Size…" = "Размер изображения…"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/menus.rs
 "Canvas Size…" = "Размер холста…"
 
 # crates/captare/src/ui/editor/menus.rs
@@ -1668,19 +1668,19 @@
 # crates/captare/src/ui/editor/menus.rs
 "Rotate & Flip" = "Поворот и отражение"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/menus.rs
 "Rotate 90° Clockwise" = "Повернуть на 90° по часовой стрелке"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/menus.rs
 "Rotate 90° Counter Clockwise" = "Повернуть на 90° против часовой стрелки"
 
 # crates/captare/src/ui/editor/menus.rs
 "Rotate 180°" = "Повернуть на 180°"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
+# crates/captare/src/ui/editor/menus.rs, captare-core: ImageEffect::name (Image Effects)
 "Flip Horizontal" = "Отразить по горизонтали"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
+# crates/captare/src/ui/editor/menus.rs, captare-core: ImageEffect::name (Image Effects)
 "Flip Vertical" = "Отразить по вертикали"
 
 # crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/task_settings/mod.rs
@@ -1812,7 +1812,7 @@
 # crates/captare/src/ui/editor/mod.rs
 "Select & Move (M)" = "Выделение и перемещение (M)"
 
-# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
 "Rectangle (R)" = "Прямоугольник (R)"
 
 # crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
@@ -1824,7 +1824,7 @@
 # crates/captare/src/ui/editor/mod.rs
 "Freehand Arrow (W)" = "Стрелка от руки (W)"
 
-# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
 "Line (L)" = "Линия (L)"
 
 # crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
@@ -1947,7 +1947,7 @@
 # crates/captare/src/ui/editor/output.rs
 "Print failed" = "Ошибка печати"
 
-# crates/captare/src/ui/editor/output.rs, crates/captare/src/ui/tools/actions.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/editor/output.rs, crates/captare/src/ui/tools/actions.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs
 "Open Image" = "Открыть изображение"
 
 # crates/captare/src/ui/editor/output.rs, crates/captare/src/ui/pin.rs, crates/captare/src/ui/tools/body.rs
@@ -1959,13 +1959,13 @@
 # crates/captare/src/ui/editor/panels.rs
 "Fill" = "Заливка"
 
-# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
 "Outline" = "Контур"
 
 # crates/captare/src/ui/editor/panels.rs
 "Dim Color" = "Цвет затемнения"
 
-# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/photo.rs, captare-core: image effect parameter (Image Effects)
 "Color" = "Цвет"
 
 # crates/captare/src/ui/editor/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect option (Image Effects)
@@ -2046,7 +2046,7 @@
 # crates/captare/src/ui/editor/panels.rs
 "Underline" = "Подчёркнутый"
 
-# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/tools/options.rs, captare-core: image effect parameter (Image Effects)
 "Center" = "По центру"
 
 # crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/task_settings/pages.rs
@@ -2103,10 +2103,10 @@
 # crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/actions.rs
 "Edit" = "Правка"
 
-# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools_more/photo.rs
 "Undo (Ctrl+Z)" = "Отменить (Ctrl+Z)"
 
-# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs
 "Redo (Ctrl+Y)" = "Повторить (Ctrl+Y)"
 
 # crates/captare/src/ui/editor/render.rs
@@ -2127,7 +2127,7 @@
 # crates/captare/src/ui/editor/render.rs
 "Actual Size (Ctrl+1)" = "Реальный размер (Ctrl+1)"
 
-# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/main_window/zoom.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/main_window/zoom.rs
 "Zoom In (+)" = "Увеличить (+)"
 
 # crates/captare/src/ui/editor/render.rs
@@ -2211,7 +2211,7 @@
 # crates/captare/src/ui/effects.rs
 "Cannot open the file dialog: {error}" = "Не удаётся открыть диалог выбора файла: {error}"
 
-# crates/captare/src/ui/effects.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/toast.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
+# crates/captare/src/ui/effects.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/toast.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
 "Top Left" = "Сверху слева"
 
 # crates/captare/src/ui/effects.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/toast.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
@@ -2616,7 +2616,7 @@
 # crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/tools_more/photo.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
 "Photo Editor" = "Фоторедактор"
 
-# crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/tools_more/pixel/mod.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
+# captare-core: HotkeyAction (tray, hotkeys, menus)
 "Pixel Editor" = "Пиксельный редактор"
 
 # crates/captare/src/ui/entry_menu.rs
@@ -3006,7 +3006,7 @@
 # crates/captare/src/ui/history_window/views.rs
 "No history yet - captures and uploads appear here." = "История пока пуста - здесь появятся снимки и загрузки."
 
-# crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs, crates/captare/src/ui/tools_more/video.rs, crates/captare/src/ui/tools_remote/browser.rs
+# crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/video.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Loading…" = "Загрузка…"
 
 # crates/captare/src/ui/history_window/views.rs
@@ -4260,7 +4260,7 @@
 # crates/captare/src/ui/main_window/pages/settings.rs
 "The same shortcut pressed again within this time does nothing" = "Повторное нажатие того же сочетания в течение этого времени ничего не делает"
 
-# crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs
 "Off" = "Выкл."
 
 # crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs
@@ -5097,10 +5097,10 @@
 # crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/pin.rs
 "Annotate (Ctrl+E)" = "Аннотировать (Ctrl+E)"
 
-# crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/pin.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/pin.rs
 "Copy (Ctrl+C)" = "Копировать (Ctrl+C)"
 
-# crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/overlay/view.rs
 "Save (Ctrl+S)" = "Сохранить (Ctrl+S)"
 
 # crates/captare/src/ui/overlay/view.rs
@@ -6506,7 +6506,7 @@
 # crates/captare/src/ui/task_windows.rs
 "Deletion Link" = "Ссылка удаления"
 
-# crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs
 "Copied to clipboard" = "Скопировано в буфер обмена"
 
 # crates/captare/src/ui/task_windows.rs
@@ -6716,7 +6716,7 @@
 # crates/captare/src/ui/tools/body.rs
 "Shortening…" = "Сокращение…"
 
-# crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/gif.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/network.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/gif.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/network.rs, crates/captare/src/ui/tools_more/photo.rs
 "Failed: {error}" = "Ошибка: {error}"
 
 # crates/captare/src/ui/tools/body.rs
@@ -6731,7 +6731,7 @@
 # crates/captare/src/ui/tools/body.rs
 "The style sheet is too large" = "Таблица стилей слишком большая"
 
-# crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/tools/color_picker.rs
 "Recent Colors" = "Недавние цвета"
 
 # crates/captare/src/ui/tools/mod.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
@@ -7250,7 +7250,7 @@
 # crates/captare/src/ui/tools_more/bgremove.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
 "Background Remover" = "Удаление фона"
 
-# crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs, crates/captare/src/ui/tools_remote/analyze.rs
+# crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_remote/analyze.rs
 "Cannot open image: {error}" = "Не удаётся открыть изображение: {error}"
 
 # crates/captare/src/ui/tools_more/bgremove.rs
@@ -7274,7 +7274,7 @@
 # crates/captare/src/ui/tools_more/bgremove.rs
 "Flood Fill From Edges" = "Заливка от краёв"
 
-# crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/tools_more/bgremove.rs, captare-core: image effect parameter (Image Effects)
 "Tolerance" = "Допуск"
 
 # crates/captare/src/ui/tools_more/bgremove.rs
@@ -7616,7 +7616,7 @@
 # crates/captare/src/ui/tools_more/photo.rs
 "Applying…" = "Применение…"
 
-# crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_more/video.rs
+# crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/video.rs
 "Open…" = "Открыть…"
 
 # crates/captare/src/ui/tools_more/photo.rs
@@ -7679,161 +7679,11 @@
 # crates/captare/src/ui/tools_more/photo.rs
 "Saves <name>_edited.png next to the original" = "Сохраняет <name>_edited.png рядом с оригиналом"
 
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Pencil (B) · Shift+Click Draws a Line" = "Карандаш (B) · Shift+щелчок рисует линию"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Eraser (E)" = "Ластик (E)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Dither Brush (D)" = "Кисть дизеринга (D)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Fill (G)" = "Заливка (G)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Eyedropper (I) · Alt+Click Picks with Any Tool" = "Пипетка (I) · Alt+щелчок берёт цвет любым инструментом"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Ellipse (O)" = "Эллипс (O)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Select (M) · Drag Inside to Move" = "Выделение (M) · тяните внутри, чтобы переместить"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"New {w} × {h} canvas" = "Новый холст {w} × {h}"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Downscaled to {w} × {h}" = "Уменьшено до {w} × {h}"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"the clipboard has no image" = "в буфере обмена нет изображения"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Pasted · drag to move, Enter to apply" = "Вставлено · тяните, чтобы переместить, Enter - применить"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"The pasted image is larger than {max} px" = "Вставленное изображение больше {max} px"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Cannot paste: {error}" = "Не удаётся вставить: {error}"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"New…" = "Создать…"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Zoom Out (−)" = "Уменьшить (−)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit (0)" = "Вписать (0)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Pixel Grid (#)" = "Пиксельная сетка (#)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: AfterCaptureTask (after-capture tasks)
+# captare-core: AfterCaptureTask (after-capture tasks)
 "Open in Image Editor" = "Открыть в редакторе изображений"
 
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Export PNG…" = "Экспорт PNG…"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Brush" = "Кисть"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Filled" = "С заливкой"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Contiguous" = "Смежные"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Global (Replace Color)" = "Глобально (замена цвета)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Paste" = "Вставить"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Ctrl+A Selects All · Arrows Move · Enter Applies" = "Ctrl+A - выделить всё · стрелки - перемещение · Enter - применить"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Mirror Drawing Horizontally" = "Зеркальное рисование по горизонтали"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Mirror Drawing Vertically" = "Зеркальное рисование по вертикали"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Tile Grid" = "Сетка плиток"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Scale ×2 (Nearest)" = "Масштаб ×2 (ближайший)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Scale ½ (Nearest)" = "Масштаб ½ (ближайший)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Clear Canvas" = "Очистить холст"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Primary Color (Left Click)" = "Основной цвет (левая кнопка)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Secondary Color (Right Click)" = "Дополнительный цвет (правая кнопка)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Swap Colors (X)" = "Поменять цвета (X)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Shift+Click a Swatch Sets the Secondary Color" = "Shift+щелчок по образцу задаёт дополнительный цвет"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Palette from Image" = "Палитра из изображения"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Image Colors" = "Цвета изображения"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Export Scale" = "Масштаб экспорта"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Exports {w} × {h} px" = "Экспорт: {w} × {h} px"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Selection {w} × {h}" = "Выделение {w} × {h}"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Right Button Uses the Secondary Color · Middle-Drag Pans · Ctrl+Scroll Zooms · [ ] Brush Size" = "Правая кнопка - дополнительный цвет · средняя кнопка - прокрутка · Ctrl+колесо - масштаб · [ ] - размер кисти"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"New Canvas" = "Новый холст"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/main_window/pages/settings.rs
 "Custom" = "Свой"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Images up to {max} × {max} px can be opened; larger ones can be downscaled." = "Можно открыть изображения до {max} × {max} px; более крупные можно уменьшить."
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Current Size: {w} × {h} px · Pixels are kept, not scaled" = "Текущий размер: {w} × {h} px · пиксели сохраняются, а не масштабируются"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"New Size" = "Новый размер"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Anchor" = "Привязка"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Image Too Large" = "Изображение слишком большое"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"{name} is {w} × {h} px. The pixel editor works with images up to {max} px." = "{name} имеет размер {w} × {h} px. Пиксельный редактор работает с изображениями до {max} px."
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit 64 px" = "Вписать в 64 px"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit 128 px" = "Вписать в 128 px"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit 512 px" = "Вписать в 512 px"
 
 # crates/captare/src/ui/tools_more/video.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
 "Video Player" = "Видеоплеер"
@@ -10992,4 +10842,3 @@
 
 # crates/captare/src/ui/tools_remote/analyze.rs
 "Use the name you gave your deployment. These are the usual names of the models that can read pictures." = "Используйте название, которое вы дали своему развёртыванию. Это обычные названия моделей, которые умеют читать изображения."
-

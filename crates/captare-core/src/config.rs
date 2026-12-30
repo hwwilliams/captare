@@ -3009,6 +3009,33 @@ mod tests {
         assert_eq!(back.output.spare_dirs()[0], PathBuf::from("/mnt/other"));
     }
 
+    /// The Pixel Editor is gone, but a file that names it must still load as a whole: a
+    /// workflow with an unknown action would reset every setting to its default.
+    #[test]
+    fn settings_that_name_the_removed_pixel_editor_still_load() {
+        let c = Config::parse(
+            r#"
+            [general]
+            tray_click_action = { action = "pixel_editor" }
+            tray_buttons = [{ action = "pixel_editor" }]
+
+            [actions_toolbar]
+            actions = [{ action = "pixel_editor" }]
+
+            [[workflows]]
+            name = "Draw"
+            shortcut = "Ctrl+Shift+P"
+            action = { action = "pixel_editor" }
+            "#,
+        )
+        .unwrap();
+        assert_eq!((c.workflows[0].name.as_str(), &c.workflows[0].action), ("Draw", &HotkeyAction::PixelEditor));
+        assert_eq!(c.general.tray_click_action, HotkeyAction::PixelEditor);
+        assert_eq!(c.general.tray_buttons, [HotkeyAction::PixelEditor]);
+        assert_eq!(c.actions_toolbar.actions, [HotkeyAction::PixelEditor]);
+        assert_eq!(HotkeyAction::from_id("pixel-editor"), Some(HotkeyAction::PixelEditor));
+    }
+
     #[test]
     fn the_render_mode_defaults_to_the_graphics_card_and_round_trips() {
         assert_eq!(General::default().render, RenderMode::Automatic);

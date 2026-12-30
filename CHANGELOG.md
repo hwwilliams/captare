@@ -3,6 +3,14 @@
 What changed in each version of Captare, newest first. Captare shows this list on its
 About page and, when there is an update, in the update window.
 
+## Unreleased
+
+### Removed
+
+- The Pixel Editor, with its layers, timeline and GIF export. The Photo Editor and Image Editor
+  stay. A shortcut, workflow or button set to the Pixel Editor is kept, and now only says that
+  the tool was removed. Pictures and GIFs you saved from it are ordinary files and stay as they are
+
 ## 0.1.48 - 2026-12-29
 
 ### Fixed

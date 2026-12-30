@@ -100,7 +100,7 @@
 # crates/captare/src/app.rs, crates/captare/src/pipeline.rs, crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/tools_more.rs, crates/captare/src/unsent.rs
 "Discard" = "丢弃"
 
-# crates/captare/src/app.rs, crates/captare/src/pipeline.rs, crates/captare/src/remote_manage.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/debug.rs, crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/history_window/links.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/backup.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/same_names.rs, crates/captare/src/ui/scroll_capture.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_more.rs, crates/captare/src/ui/tools_remote/browser.rs, crates/captare/src/ui/uploader_prompt.rs, crates/captare/src/unsent.rs
+# crates/captare/src/app.rs, crates/captare/src/pipeline.rs, crates/captare/src/remote_manage.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/debug.rs, crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/history_window/links.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/backup.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/same_names.rs, crates/captare/src/ui/scroll_capture.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more.rs, crates/captare/src/ui/tools_remote/browser.rs, crates/captare/src/ui/uploader_prompt.rs, crates/captare/src/unsent.rs
 "Cancel" = "取消"
 
 # crates/captare/src/app.rs
@@ -117,6 +117,9 @@
 
 # crates/captare/src/app.rs
 "Uploads stopped" = "上传已停止"
+
+# crates/captare/src/app.rs
+"This tool was removed from Captare." = "此工具已从 Captare 中移除。"
 
 # crates/captare/src/app.rs
 "Cannot open the screenshots folder" = "无法打开截图文件夹"
@@ -609,9 +612,6 @@
 "Photo Editor…" = "照片编辑器…"
 
 # crates/captare/src/menu_model.rs
-"Pixel Editor…" = "像素编辑器…"
-
-# crates/captare/src/menu_model.rs
 "Image Metadata…" = "图像元数据…"
 
 # crates/captare/src/menu_model.rs
@@ -1028,7 +1028,7 @@
 # crates/captare/src/remote_manage.rs
 "The entry stays in History, with its file on this computer." = "条目会保留在历史记录中，文件也留在这台电脑上。"
 
-# crates/captare/src/remote_manage.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/browser.rs
+# crates/captare/src/remote_manage.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/main_window/menus.rs, crates/captare/src/ui/main_window/mod.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Delete" = "删除"
 
 # crates/captare/src/remote_manage.rs
@@ -1151,7 +1151,7 @@
 # crates/captare/src/ui/archive_window.rs
 "Extracting {name}…" = "正在解压 {name}…"
 
-# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs
 "Saved {path}" = "已保存 {path}"
 
 # crates/captare/src/ui/archive_window.rs
@@ -1268,7 +1268,7 @@
 # crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/history_window/mod.rs, crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/pages/custom_uploader_form.rs, crates/captare/src/ui/task_settings/actions.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Name" = "名称"
 
-# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/history_window/mod.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/task_settings/mod.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/ops.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/browser.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/history_window/mod.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/task_settings/mod.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/ops.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_remote/browser.rs, captare-core: image effect parameter (Image Effects)
 "Size" = "大小"
 
 # crates/captare/src/ui/archive_window.rs
@@ -1295,7 +1295,7 @@
 # crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/pin.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/ruler.rs
 "Close (Esc)" = "关闭 (Esc)"
 
-# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/settings.rs
 "Preview" = "预览"
 
 # crates/captare/src/ui/archive_window.rs
@@ -1470,7 +1470,7 @@
 # crates/captare/src/ui/debug.rs, crates/captare/src/ui/tools_extra/panels.rs
 "Save…" = "保存…"
 
-# crates/captare/src/ui/debug.rs, crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools/recognized.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/analyze.rs
+# crates/captare/src/ui/debug.rs, crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools/recognized.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_remote/analyze.rs
 "Copy" = "复制"
 
 # crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/uploader_prompt.rs
@@ -1479,10 +1479,10 @@
 # crates/captare/src/ui/drag_out.rs
 "The file is missing" = "文件缺失"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs
 "Transparent" = "透明"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/mod.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-tools: monitor test color (Monitor Test)
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/mod.rs, captare-tools: monitor test color (Monitor Test)
 "White" = "白色"
 
 # crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/mod.rs, captare-tools: monitor test color (Monitor Test)
@@ -1539,10 +1539,10 @@
 # crates/captare/src/ui/editor/dialogs.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
 "Scale" = "缩放"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools_extra/ui.rs, captare-core: ImageEffect::name (Image Effects)
 "Resize" = "调整大小"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/dialogs.rs
 "Canvas Size" = "画布大小"
 
 # crates/captare/src/ui/editor/dialogs.rs
@@ -1560,7 +1560,7 @@
 # crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/tools/options.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
 "Left" = "左"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_extra/ui.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
 "Background" = "背景"
 
 # crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/effects.rs
@@ -1569,7 +1569,7 @@
 # crates/captare/src/ui/editor/dialogs.rs
 "New Image" = "新建图像"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/browser.rs
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Create" = "创建"
 
 # crates/captare/src/ui/editor/edit.rs, crates/captare/src/ui/overlay/annotate.rs
@@ -1635,7 +1635,7 @@
 # crates/captare/src/ui/editor/menus.rs
 "New Image…" = "新建图像…"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/analyze.rs
+# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_remote/analyze.rs
 "Open Image…" = "打开图像…"
 
 # crates/captare/src/ui/editor/menus.rs
@@ -1653,7 +1653,7 @@
 # crates/captare/src/ui/editor/menus.rs
 "Image Size…" = "图像大小…"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/menus.rs
 "Canvas Size…" = "画布大小…"
 
 # crates/captare/src/ui/editor/menus.rs
@@ -1668,19 +1668,19 @@
 # crates/captare/src/ui/editor/menus.rs
 "Rotate & Flip" = "旋转和翻转"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/menus.rs
 "Rotate 90° Clockwise" = "顺时针旋转 90°"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/menus.rs
 "Rotate 90° Counter Clockwise" = "逆时针旋转 90°"
 
 # crates/captare/src/ui/editor/menus.rs
 "Rotate 180°" = "旋转 180°"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
+# crates/captare/src/ui/editor/menus.rs, captare-core: ImageEffect::name (Image Effects)
 "Flip Horizontal" = "水平翻转"
 
-# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
+# crates/captare/src/ui/editor/menus.rs, captare-core: ImageEffect::name (Image Effects)
 "Flip Vertical" = "垂直翻转"
 
 # crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/task_settings/mod.rs
@@ -1812,7 +1812,7 @@
 # crates/captare/src/ui/editor/mod.rs
 "Select & Move (M)" = "选择和移动 (M)"
 
-# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
 "Rectangle (R)" = "矩形 (R)"
 
 # crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
@@ -1824,7 +1824,7 @@
 # crates/captare/src/ui/editor/mod.rs
 "Freehand Arrow (W)" = "手绘箭头 (W)"
 
-# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
 "Line (L)" = "直线 (L)"
 
 # crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/overlay/mod.rs
@@ -1947,7 +1947,7 @@
 # crates/captare/src/ui/editor/output.rs
 "Print failed" = "打印失败"
 
-# crates/captare/src/ui/editor/output.rs, crates/captare/src/ui/tools/actions.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/editor/output.rs, crates/captare/src/ui/tools/actions.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs
 "Open Image" = "打开图像"
 
 # crates/captare/src/ui/editor/output.rs, crates/captare/src/ui/pin.rs, crates/captare/src/ui/tools/body.rs
@@ -1959,13 +1959,13 @@
 # crates/captare/src/ui/editor/panels.rs
 "Fill" = "填充"
 
-# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
 "Outline" = "描边"
 
 # crates/captare/src/ui/editor/panels.rs
 "Dim Color" = "暗化颜色"
 
-# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/tools/monitor_test.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/photo.rs, captare-core: image effect parameter (Image Effects)
 "Color" = "颜色"
 
 # crates/captare/src/ui/editor/panels.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect option (Image Effects)
@@ -2046,7 +2046,7 @@
 # crates/captare/src/ui/editor/panels.rs
 "Underline" = "下划线"
 
-# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/tools/options.rs, captare-core: image effect parameter (Image Effects)
 "Center" = "居中"
 
 # crates/captare/src/ui/editor/panels.rs, crates/captare/src/ui/task_settings/pages.rs
@@ -2103,10 +2103,10 @@
 # crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/actions.rs
 "Edit" = "编辑"
 
-# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools_more/photo.rs
 "Undo (Ctrl+Z)" = "撤销 (Ctrl+Z)"
 
-# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs
 "Redo (Ctrl+Y)" = "重做 (Ctrl+Y)"
 
 # crates/captare/src/ui/editor/render.rs
@@ -2127,7 +2127,7 @@
 # crates/captare/src/ui/editor/render.rs
 "Actual Size (Ctrl+1)" = "实际大小 (Ctrl+1)"
 
-# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/main_window/zoom.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/main_window/zoom.rs
 "Zoom In (+)" = "放大 (+)"
 
 # crates/captare/src/ui/editor/render.rs
@@ -2211,7 +2211,7 @@
 # crates/captare/src/ui/effects.rs
 "Cannot open the file dialog: {error}" = "无法打开文件对话框：{error}"
 
-# crates/captare/src/ui/effects.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/toast.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
+# crates/captare/src/ui/effects.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/toast.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
 "Top Left" = "左上"
 
 # crates/captare/src/ui/effects.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/toast.rs, captare-core: image effect parameter (Image Effects), captare-core: image effect option (Image Effects)
@@ -2616,7 +2616,7 @@
 # crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/tools_more/photo.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
 "Photo Editor" = "照片编辑器"
 
-# crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/tools_more/pixel/mod.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
+# captare-core: HotkeyAction (tray, hotkeys, menus)
 "Pixel Editor" = "像素编辑器"
 
 # crates/captare/src/ui/entry_menu.rs
@@ -3006,7 +3006,7 @@
 # crates/captare/src/ui/history_window/views.rs
 "No history yet - captures and uploads appear here." = "还没有历史记录 - 捕获和上传的内容会显示在这里。"
 
-# crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs, crates/captare/src/ui/tools_more/video.rs, crates/captare/src/ui/tools_remote/browser.rs
+# crates/captare/src/ui/history_window/views.rs, crates/captare/src/ui/main_window/history.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/recording.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/video.rs, crates/captare/src/ui/tools_remote/browser.rs
 "Loading…" = "正在加载…"
 
 # crates/captare/src/ui/history_window/views.rs
@@ -4260,7 +4260,7 @@
 # crates/captare/src/ui/main_window/pages/settings.rs
 "The same shortcut pressed again within this time does nothing" = "在此时间内再次按下同一快捷键不会有任何操作"
 
-# crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs
 "Off" = "关闭"
 
 # crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs
@@ -5097,10 +5097,10 @@
 # crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/pin.rs
 "Annotate (Ctrl+E)" = "标注 (Ctrl+E)"
 
-# crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/pin.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/pin.rs
 "Copy (Ctrl+C)" = "复制 (Ctrl+C)"
 
-# crates/captare/src/ui/overlay/view.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/overlay/view.rs
 "Save (Ctrl+S)" = "保存 (Ctrl+S)"
 
 # crates/captare/src/ui/overlay/view.rs
@@ -6506,7 +6506,7 @@
 # crates/captare/src/ui/task_windows.rs
 "Deletion Link" = "删除链接"
 
-# crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs
 "Copied to clipboard" = "已复制到剪贴板"
 
 # crates/captare/src/ui/task_windows.rs
@@ -6716,7 +6716,7 @@
 # crates/captare/src/ui/tools/body.rs
 "Shortening…" = "正在缩短…"
 
-# crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/gif.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/network.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs
+# crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/gif.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/network.rs, crates/captare/src/ui/tools_more/photo.rs
 "Failed: {error}" = "失败：{error}"
 
 # crates/captare/src/ui/tools/body.rs
@@ -6731,7 +6731,7 @@
 # crates/captare/src/ui/tools/body.rs
 "The style sheet is too large" = "样式表过大"
 
-# crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/tools/color_picker.rs
 "Recent Colors" = "最近使用的颜色"
 
 # crates/captare/src/ui/tools/mod.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
@@ -7250,7 +7250,7 @@
 # crates/captare/src/ui/tools_more/bgremove.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
 "Background Remover" = "背景移除"
 
-# crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/mod.rs, crates/captare/src/ui/tools_remote/analyze.rs
+# crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_remote/analyze.rs
 "Cannot open image: {error}" = "无法打开图像：{error}"
 
 # crates/captare/src/ui/tools_more/bgremove.rs
@@ -7274,7 +7274,7 @@
 # crates/captare/src/ui/tools_more/bgremove.rs
 "Flood Fill From Edges" = "从边缘漫水填充"
 
-# crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: image effect parameter (Image Effects)
+# crates/captare/src/ui/tools_more/bgremove.rs, captare-core: image effect parameter (Image Effects)
 "Tolerance" = "容差"
 
 # crates/captare/src/ui/tools_more/bgremove.rs
@@ -7616,7 +7616,7 @@
 # crates/captare/src/ui/tools_more/photo.rs
 "Applying…" = "正在应用…"
 
-# crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_more/video.rs
+# crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/video.rs
 "Open…" = "打开…"
 
 # crates/captare/src/ui/tools_more/photo.rs
@@ -7679,161 +7679,11 @@
 # crates/captare/src/ui/tools_more/photo.rs
 "Saves <name>_edited.png next to the original" = "在原图旁保存 <name>_edited.png"
 
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Pencil (B) · Shift+Click Draws a Line" = "铅笔 (B) · Shift+点击绘制直线"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Eraser (E)" = "橡皮擦 (E)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Dither Brush (D)" = "抖动画笔 (D)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Fill (G)" = "填充 (G)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Eyedropper (I) · Alt+Click Picks with Any Tool" = "吸管 (I) · Alt+点击可在任意工具下取色"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Ellipse (O)" = "椭圆 (O)"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Select (M) · Drag Inside to Move" = "选择 (M) · 在内部拖动以移动"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"New {w} × {h} canvas" = "新建 {w} × {h} 画布"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Downscaled to {w} × {h}" = "已缩小到 {w} × {h}"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"the clipboard has no image" = "剪贴板中没有图像"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Pasted · drag to move, Enter to apply" = "已粘贴 · 拖动以移动，Enter 应用"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"The pasted image is larger than {max} px" = "粘贴的图像大于 {max} px"
-
-# crates/captare/src/ui/tools_more/pixel/mod.rs
-"Cannot paste: {error}" = "无法粘贴：{error}"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"New…" = "新建…"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Zoom Out (−)" = "缩小 (−)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit (0)" = "适应 (0)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Pixel Grid (#)" = "像素网格 (#)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: AfterCaptureTask (after-capture tasks)
+# captare-core: AfterCaptureTask (after-capture tasks)
 "Open in Image Editor" = "在图像编辑器中打开"
 
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Export PNG…" = "导出 PNG…"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Brush" = "画笔"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Filled" = "实心"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Contiguous" = "连续"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Global (Replace Color)" = "全局（替换颜色）"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Paste" = "粘贴"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Ctrl+A Selects All · Arrows Move · Enter Applies" = "Ctrl+A 全选 · 方向键移动 · Enter 应用"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Mirror Drawing Horizontally" = "水平镜像绘制"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Mirror Drawing Vertically" = "垂直镜像绘制"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Tile Grid" = "平铺网格"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Scale ×2 (Nearest)" = "缩放 ×2（最近邻）"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Scale ½ (Nearest)" = "缩放 ½（最近邻）"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Clear Canvas" = "清除画布"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Primary Color (Left Click)" = "主颜色（左键）"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Secondary Color (Right Click)" = "次颜色（右键）"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Swap Colors (X)" = "交换颜色 (X)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Shift+Click a Swatch Sets the Secondary Color" = "Shift+点击色块可设置次颜色"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Palette from Image" = "从图像生成调色板"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Image Colors" = "图像颜色"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Export Scale" = "导出缩放"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Exports {w} × {h} px" = "导出 {w} × {h} px"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Selection {w} × {h}" = "选区 {w} × {h}"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Right Button Uses the Secondary Color · Middle-Drag Pans · Ctrl+Scroll Zooms · [ ] Brush Size" = "右键使用次颜色 · 中键拖动平移 · Ctrl+滚轮缩放 · [ ] 画笔大小"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"New Canvas" = "新建画布"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
+# crates/captare/src/ui/main_window/pages/settings.rs
 "Custom" = "自定义"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Images up to {max} × {max} px can be opened; larger ones can be downscaled." = "可以打开最大 {max} × {max} px 的图像；更大的图像可以缩小。"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Current Size: {w} × {h} px · Pixels are kept, not scaled" = "当前大小：{w} × {h} px · 像素保持不变，不会缩放"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"New Size" = "新大小"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Anchor" = "锚点"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Image Too Large" = "图像过大"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"{name} is {w} × {h} px. The pixel editor works with images up to {max} px." = "{name} 为 {w} × {h} px。像素编辑器支持最大 {max} px 的图像。"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit 64 px" = "适应 64 px"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit 128 px" = "适应 128 px"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Fit 512 px" = "适应 512 px"
 
 # crates/captare/src/ui/tools_more/video.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
 "Video Player" = "视频播放器"
@@ -10992,4 +10842,3 @@
 
 # crates/captare/src/ui/tools_remote/analyze.rs
 "Use the name you gave your deployment. These are the usual names of the models that can read pictures." = "请使用您为部署指定的名称。以下是能读取图片的模型的常用名称。"
-

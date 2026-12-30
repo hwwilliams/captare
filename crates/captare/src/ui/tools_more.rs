@@ -1,4 +1,4 @@
-//! More ShareX tools: photo editor, pixel editor, background remover, GIF trimmer,
+//! More ShareX tools: photo editor, background remover, GIF trimmer,
 //! video player, image analysis, remote storage browser, window tools, mouse highlighter.
 //!
 //! Every tool is its own gpui window. File IO, image processing and subprocesses run on
@@ -10,7 +10,6 @@ mod gif;
 mod kwin_tools;
 mod network;
 mod photo;
-mod pixel;
 mod video;
 
 use std::cell::Cell;
@@ -28,7 +27,6 @@ use crate::ui::widgets::fill;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum MoreTool {
     PhotoEditor,
-    PixelEditor,
     BackgroundRemover,
     AnimatedGifTrimmer,
     VideoPlayer,
@@ -52,7 +50,6 @@ pub fn open_file(tool: MoreTool, file: Option<PathBuf>, cx: &mut App) {
         MoreTool::RemoteStorageBrowser => crate::ui::tools_remote::open_remote_browser(cx),
         MoreTool::AnalyzeImage => crate::ui::tools_remote::open_analyze(file, cx),
         MoreTool::PhotoEditor => photo::open(file, cx),
-        MoreTool::PixelEditor => pixel::open(file, cx),
         MoreTool::BackgroundRemover => bgremove::open(file, cx),
         MoreTool::AnimatedGifTrimmer => gif::open(file, cx),
         MoreTool::VideoPlayer => video::open(file, cx),

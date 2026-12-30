@@ -332,7 +332,7 @@ fn write_as(path: &Path, img: &RgbaImage, mut opts: EncodeOptions) -> anyhow::Re
 /// one picture can't stand in for (an animation, an icon with several sizes, a type Captare
 /// can't write, more than 8 bits per channel or a color profile, which an 8-bit picture
 /// without one would lose) is left alone: the image goes to a new `<name>_edited.png` beside it.
-pub(crate) fn replace_file(path: &Path, img: &RgbaImage, mut opts: EncodeOptions) -> anyhow::Result<PathBuf> {
+fn replace_file(path: &Path, img: &RgbaImage, mut opts: EncodeOptions) -> anyhow::Result<PathBuf> {
     match format_of(path) {
         Some(format) if !captare_image::encode::holds_several(path) && !richer_than_8_bit(path) => {
             opts.format = format;

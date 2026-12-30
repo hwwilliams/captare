@@ -290,7 +290,7 @@ pub fn external() -> Vec<Item> {
     let mut v: Vec<(String, &'static str)> = Vec::new();
     let mut add = |keys: Vec<String>, place: &'static str| v.extend(keys.into_iter().map(|k| (k, place)));
     let mut actions = HotkeyAction::all();
-    actions.extend([HotkeyAction::Capture(CaptureKind::Monitor(0)), HotkeyAction::RunWorkflow(String::new())]);
+    actions.extend([HotkeyAction::Capture(CaptureKind::Monitor(0)), HotkeyAction::RunWorkflow(String::new()), HotkeyAction::PixelEditor]);
     add(actions.iter().map(|a| a.label_parts().0.to_string()).collect(), "captare-core: HotkeyAction (tray, hotkeys, menus)");
     add(AfterCaptureTask::all().iter().map(|t| t.label().to_string()).collect(), "captare-core: AfterCaptureTask (after-capture tasks)");
     add(AfterUploadTask::all().iter().map(|t| t.label().to_string()).collect(), "captare-core: AfterUploadTask (after-upload tasks)");

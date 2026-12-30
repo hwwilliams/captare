@@ -40,7 +40,6 @@ mod render;
 mod selection;
 
 use prefs::{Group, Prefs, StartMode};
-pub(crate) use output::replace_file;
 pub(crate) use render::{paint_live_outline, paint_preview};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]

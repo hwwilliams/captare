@@ -18,7 +18,6 @@ use gpui::{
 };
 use image::RgbaImage;
 
-use super::pixel::layers::{BlendMode, blend_image};
 use super::*;
 use crate::theme::with_alpha;
 use crate::ui::widgets::*;
@@ -69,6 +68,43 @@ impl Default for Adjust {
             sharpen: 0.0,
             vignette: 0.0,
             grayscale: false,
+        }
+    }
+}
+
+/// Compositing blend mode of a layer over what is below it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+enum BlendMode {
+    #[default]
+    Normal,
+    Multiply,
+    Screen,
+    Overlay,
+    Darken,
+    Lighten,
+    Difference,
+}
+
+impl BlendMode {
+    const ALL: &'static [BlendMode] = &[
+        BlendMode::Normal,
+        BlendMode::Multiply,
+        BlendMode::Screen,
+        BlendMode::Overlay,
+        BlendMode::Darken,
+        BlendMode::Lighten,
+        BlendMode::Difference,
+    ];
+
+    fn label(self) -> &'static str {
+        match self {
+            BlendMode::Normal => "Normal",
+            BlendMode::Multiply => "Multiply",
+            BlendMode::Screen => "Screen",
+            BlendMode::Overlay => "Overlay",
+            BlendMode::Darken => "Darken",
+            BlendMode::Lighten => "Lighten",
+            BlendMode::Difference => "Diff",
         }
     }
 }
@@ -176,6 +212,60 @@ fn geo_dims(mut w: u32, mut h: u32, geo: &[Geo]) -> (u32, u32) {
         }
     }
     (w, h)
+}
+
+fn blend_channel(b: f32, s: f32, mode: BlendMode) -> f32 {
+    match mode {
+        BlendMode::Normal => s,
+        BlendMode::Multiply => b * s,
+        BlendMode::Screen => 1.0 - (1.0 - b) * (1.0 - s),
+        BlendMode::Overlay => {
+            if b < 0.5 {
+                2.0 * b * s
+            } else {
+                1.0 - 2.0 * (1.0 - b) * (1.0 - s)
+            }
+        }
+        BlendMode::Darken => b.min(s),
+        BlendMode::Lighten => b.max(s),
+        BlendMode::Difference => (b - s).abs(),
+    }
+}
+
+/// Composite `src` onto `dst` using `opacity` (0..=100) and `mode`.
+fn blend_image(dst: &mut RgbaImage, src: &RgbaImage, opacity: u8, mode: BlendMode) {
+    let opacity = opacity.min(100) as f32 / 100.0;
+    if opacity <= 0.0 {
+        return;
+    }
+    let (w, h) = (dst.width().min(src.width()), dst.height().min(src.height()));
+    for y in 0..h {
+        for x in 0..w {
+            let sp = src.get_pixel(x, y).0;
+            let sa = (sp[3] as f32 / 255.0) * opacity;
+            if sa <= 0.0 {
+                continue;
+            }
+            let dp = dst.get_pixel(x, y).0;
+            let da = dp[3] as f32 / 255.0;
+            let out_a = sa + da * (1.0 - sa);
+            if out_a <= 0.0 {
+                dst.put_pixel(x, y, image::Rgba([0, 0, 0, 0]));
+                continue;
+            }
+            let mut out = [0u8; 4];
+            for c in 0..3 {
+                let sc = sp[c] as f32 / 255.0;
+                let dc = dp[c] as f32 / 255.0;
+                let blended = if da > 0.0 { blend_channel(dc, sc, mode) } else { sc };
+                // Standard Porter-Duff src-over with blend applied where destination exists.
+                let num = sa * ((1.0 - da) * sc + da * blended) + da * (1.0 - sa) * dc;
+                out[c] = ((num / out_a).clamp(0.0, 1.0) * 255.0).round() as u8;
+            }
+            out[3] = (out_a.clamp(0.0, 1.0) * 255.0).round() as u8;
+            dst.put_pixel(x, y, image::Rgba(out));
+        }
+    }
 }
 
 fn render_edits(img: &RgbaImage, e: &Edits) -> RgbaImage {
@@ -1127,6 +1217,20 @@ mod tests {
         let gray = render_edits(&img, &Edits { geo: vec![], adj: Adjust { grayscale: true, ..Default::default() }, layers: vec![] });
         let p = gray.get_pixel(1, 1).0;
         assert!(p[0] == p[1] && p[1] == p[2]);
+    }
+
+    #[test]
+    fn blend_modes_and_opacity() {
+        let under = RgbaImage::from_pixel(1, 1, image::Rgba([200, 100, 50, 255]));
+        let over = RgbaImage::from_pixel(1, 1, image::Rgba([100, 200, 50, 255]));
+        let blended = |opacity, mode| {
+            let mut out = under.clone();
+            blend_image(&mut out, &over, opacity, mode);
+            out.get_pixel(0, 0).0
+        };
+        assert_eq!(blended(100, BlendMode::Difference), [100, 100, 0, 255]);
+        assert_eq!(blended(50, BlendMode::Normal), [150, 150, 50, 255]);
+        assert_eq!(blended(0, BlendMode::Normal), [200, 100, 50, 255]);
     }
 
     #[test]

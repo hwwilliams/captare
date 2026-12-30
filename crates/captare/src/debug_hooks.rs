@@ -38,8 +38,6 @@ pub const OVERLAY_SELECT_ONLY: &str = "CAPTARE_TEST_OVERLAY_SELECT_ONLY";
 pub const CLOSE_MS: &str = "CAPTARE_TEST_CLOSE_MS";
 /// Photo editor: apply some sample edits after loading.
 pub const PHOTO_FX: &str = "CAPTARE_TEST_PHOTO_FX";
-/// Pixel editor: draw a demo image.
-pub const PIXEL_DEMO: &str = "CAPTARE_TEST_PIXEL_DEMO";
 /// Borderless window tool: toggle the border of its own window.
 pub const KWIN_TOGGLE: &str = "CAPTARE_TEST_KWIN_TOGGLE";
 /// Mouse highlighter: switch the click effect on and back off.

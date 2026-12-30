@@ -266,7 +266,6 @@ pub fn names(name: &str) -> &'static [&'static str] {
         "flip-v" => &["object-flip-vertical"],
         "play" => &["media-playback-start"],
         "pause" => &["media-playback-pause"],
-        "bucket" => &["fill-color", "color-fill"],
         "grip" => &["drag-handle", "handle-move"],
         "screen-image" => &["insert-image", "image-x-generic"],
         _ => &[],

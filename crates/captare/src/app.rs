@@ -1360,7 +1360,6 @@ fn opener(action: &HotkeyAction) -> Option<Opener> {
     use ui::{tools::Tool, tools_extra::ExtraTool as E, tools_more::MoreTool as M};
     Some(match action {
         A::PhotoEditor => Opener::More(M::PhotoEditor),
-        A::PixelEditor => Opener::More(M::PixelEditor),
         A::BackgroundRemover => Opener::More(M::BackgroundRemover),
         A::AnimatedGifTrimmer => Opener::More(M::AnimatedGifTrimmer),
         A::VideoPlayer => Opener::More(M::VideoPlayer),
@@ -1528,7 +1527,7 @@ pub fn run_action(action: HotkeyAction, workflow: Option<String>, cx: &mut App) 
         A::MouseHighlighter => ui::tools_more::open(ui::tools_more::MoreTool::MouseHighlighter, cx),
         A::BackgroundRemover => ui::tools_more::open(ui::tools_more::MoreTool::BackgroundRemover, cx),
         A::PhotoEditor => ui::tools_more::open(ui::tools_more::MoreTool::PhotoEditor, cx),
-        A::PixelEditor => ui::tools_more::open(ui::tools_more::MoreTool::PixelEditor, cx),
+        A::PixelEditor => pipeline::show_error(&crate::i18n::action_label(&action), &anyhow::anyhow!(tr("This tool was removed from Captare.")), cx),
         A::AnimatedGifTrimmer => ui::tools_more::open(ui::tools_more::MoreTool::AnimatedGifTrimmer, cx),
         A::VideoPlayer => ui::tools_more::open(ui::tools_more::MoreTool::VideoPlayer, cx),
         A::AnalyzeImage => ui::tools_more::open(ui::tools_more::MoreTool::AnalyzeImage, cx),

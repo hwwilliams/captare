@@ -191,7 +191,7 @@ with mixed scaling.
 
 **Tools:** color picker, ruler with edge detection, pin to screen, QR code maker and scanner,
 text recognition, hash checker, image combiner, splitter, resizer, converter, watermark,
-beautifier and comparer, background remover, photo and pixel editors, GIF maker and trimmer,
+beautifier and comparer, background remover, photo editor, GIF maker and trimmer,
 video converter, trimmer and thumbnailer, metadata viewer and remover, directory indexer,
 clipboard viewer, network monitor, monitor test patterns, mouse highlighter and more.
 

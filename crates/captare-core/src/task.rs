@@ -101,6 +101,8 @@ pub enum HotkeyAction {
     StripMetadata,
     BackgroundRemover,
     PhotoEditor,
+    /// The tool is gone. Kept so settings that name it still load; running it says so.
+    /// Not offered anywhere.
     PixelEditor,
     AnimatedGifTrimmer,
     VideoPlayer,
@@ -394,7 +396,6 @@ impl HotkeyAction {
             StripMetadata,
             BackgroundRemover,
             PhotoEditor,
-            PixelEditor,
             AnimatedGifTrimmer,
             VideoPlayer,
             AnalyzeImage,

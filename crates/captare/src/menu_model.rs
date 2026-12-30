@@ -353,7 +353,6 @@ pub fn tool_groups() -> [ToolGroup; 5] {
                 (tr("Image Viewer…"), A::ImageViewer),
                 (tr("Image Watermark…"), A::ImageWatermark),
                 (tr("Photo Editor…"), A::PhotoEditor),
-                (tr("Pixel Editor…"), A::PixelEditor),
                 (tr("Image Metadata…"), A::ImageMetadata),
                 (tr("Strip Metadata…"), A::StripMetadata),
             ],
