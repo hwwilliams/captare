@@ -70,6 +70,12 @@ impl Key {
     }
 }
 
+/// Whether the key named `key` deletes entries in History and Home. A Mac keyboard's Delete
+/// key arrives as "backspace".
+pub fn deletes(key: &str) -> bool {
+    key == "delete" || cfg!(target_os = "macos") && key == "backspace"
+}
+
 fn existing(e: &HistoryEntry) -> Option<PathBuf> {
     e.file_path.clone().filter(|p| p.is_file())
 }
@@ -738,6 +744,13 @@ mod tests {
         for other in ["c", "u", "ctrl-alt-c", "ctrl-shift-u", "delete"] {
             assert_eq!(Key::of(&Keystroke::parse(other).unwrap()), None, "{other}");
         }
+    }
+
+    #[test]
+    fn a_mac_keyboards_delete_key_deletes() {
+        assert!(deletes("delete"));
+        assert_eq!(deletes("backspace"), cfg!(target_os = "macos"));
+        assert!(!deletes("d"));
     }
 
     #[test]

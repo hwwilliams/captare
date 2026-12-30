@@ -1477,6 +1477,8 @@ impl HistoryWindow {
             }
             return;
         }
+        // A Mac keyboard's Delete key is Backspace. The text fields have had their turn above.
+        let k = if crate::ui::entry_menu::deletes(k) { "delete" } else { k };
         if k == "delete" {
             let before = self.delete_pressed.replace(std::time::Instant::now());
             if ev.is_held || m.shift && self.confirm_delete && !answers_delete(before.map(|t| t.elapsed())) {
