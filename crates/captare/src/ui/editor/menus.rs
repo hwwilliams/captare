@@ -6,6 +6,7 @@ use super::*;
 
 /// A menu row: icon, label and an optional shortcut hint.
 fn item(id: impl Into<gpui::ElementId>, ic: &'static str, label: impl Into<gpui::SharedString>, keys: &'static str, theme: &Theme) -> gpui::Stateful<gpui::Div> {
+    let keys = crate::i18n::mac_keys(keys);
     let hover = theme.surface_hover;
     div()
         .id(id)

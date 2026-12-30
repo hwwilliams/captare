@@ -139,22 +139,58 @@ fn catalog() -> Option<&'static Catalog> {
 /// Translate a static UI string.
 #[inline]
 pub fn tr(s: &'static str) -> &'static str {
-    match catalog() {
+    let text = match catalog() {
         None => s,
         Some(c) => match c.map.get(s) {
             Some(Msg::Text(t)) => t,
             _ => s,
         },
+    };
+    mac_keys(text)
+}
+
+/// Shortcut hints with a Mac's key symbols; unchanged elsewhere. Every shortcut inside
+/// Captare's windows takes Cmd wherever it takes Ctrl.
+pub fn mac_keys(s: &str) -> &str {
+    if !cfg!(target_os = "macos") {
+        return s;
     }
+    static DONE: std::sync::Mutex<Option<std::collections::HashMap<String, &'static str>>> = std::sync::Mutex::new(None);
+    let Some(new) = with_mac_keys(s) else { return s };
+    // Kept for good, like the catalog: there are only as many as there are hints.
+    let mut done = DONE.lock().unwrap_or_else(|e| e.into_inner());
+    done.get_or_insert_default().entry(s.to_string()).or_insert_with(|| String::leak(new))
+}
+
+/// `None` if `s` names no key to replace.
+fn with_mac_keys(s: &str) -> Option<String> {
+    // A text about global shortcuts, where Ctrl means the Control key.
+    if !(s.contains("Ctrl") || s.contains("Alt")) || s.contains("Meta") {
+        return None;
+    }
+    // Cmd+H hides the app, so this one stays on the Control key.
+    let new = s.replace("Ctrl+H", "⌃H").replace("Ctrl+Shift+", "⇧⌘").replace("Ctrl+", "⌘").replace("Ctrl", "⌘").replace("Alt+", "⌥");
+    // "Alt" as a word of its own, not the start of another one.
+    let mut out = String::with_capacity(new.len());
+    let mut rest = new.as_str();
+    while let Some(at) = rest.find("Alt") {
+        let after = &rest[at + 3..];
+        let alone = !rest[..at].ends_with(|c: char| c.is_ascii_alphabetic()) && !after.starts_with(char::is_alphabetic);
+        out.push_str(&rest[..at]);
+        out.push_str(if alone { "⌥" } else { "Alt" });
+        rest = after;
+    }
+    out.push_str(rest);
+    (out != s).then_some(out)
 }
 
 /// [`tr`] for a borrowed string (e.g. a label passed through a lower crate): the
 /// translation, or `s` itself.
 pub fn tr_str(s: &str) -> &str {
-    match catalog().and_then(|c| c.map.get(s)) {
+    mac_keys(match catalog().and_then(|c| c.map.get(s)) {
         Some(Msg::Text(t)) => t,
         _ => s,
-    }
+    })
 }
 
 /// Mark a string for the template without translating it (for const tables; pass it
@@ -529,6 +565,17 @@ mod tests {
         assert_eq!(cats(Rule::EastSlavic, &[1, 2, 5, 11, 12, 21, 22, 25, 111, 0]), [One, Few, Many, Many, Many, One, Few, Many, Many, Many]);
         assert_eq!(cats(Rule::Polish, &[1, 2, 5, 12, 21, 22, 0]), [One, Few, Many, Many, Many, Few, Many]);
         assert_eq!(cats(Rule::Invariant, &[0, 1, 2]), [Other, Other, Other]);
+    }
+
+    #[test]
+    fn mac_shortcut_hints() {
+        let mac = |s| with_mac_keys(s).unwrap_or_else(|| s.to_string());
+        assert_eq!(mac("Copy (Ctrl+C)"), "Copy (⌘C)");
+        assert_eq!(mac("Save As… (Ctrl+Shift+S)"), "Save As… (⇧⌘S)");
+        assert_eq!(mac("Show Toolbars (Ctrl+H)"), "Show Toolbars (⌃H)");
+        assert_eq!(mac("Hold Alt while selecting"), "Hold ⌥ while selecting");
+        assert_eq!(mac("Alte Dateien"), "Alte Dateien");
+        assert_eq!(mac("Write it like Ctrl+Shift+4 or Meta+F12."), "Write it like Ctrl+Shift+4 or Meta+F12.");
     }
 
     #[test]
