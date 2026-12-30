@@ -3350,7 +3350,7 @@
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Higher is smaller and slower; nothing is lost at any level" = "Plus élevé = plus compact et plus lent ; rien n'est perdu, quel que soit le niveau"
 
-# crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
+# crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
 "Fast" = "Rapide"
 
 # crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
@@ -4589,7 +4589,7 @@
 # crates/captare/src/ui/main_window/pages/settings.rs
 "See-Through" = "Translucide"
 
-# crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools/body.rs
+# crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools/body.rs
 "High" = "Élevée"
 
 # crates/captare/src/ui/main_window/pages/settings.rs

@@ -8,8 +8,8 @@ About page and, when there is an update, in the update window.
 ### Removed
 
 - The Preview Quality setting of the History preview (Settings, History). A picture shrunk to
-  fit is always resized carefully, as with High, which was the default. If you had chosen
-  Fast, you now get High
+  fit is now drawn as High, the default, drew it: resized carefully, unless it is very large,
+  when the graphics card shrinks it as before. If you had chosen Fast, you now get High
 
 ## 0.1.48 - 2026-12-29
 

@@ -3336,7 +3336,7 @@
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Higher is smaller and slower; nothing is lost at any level" = "Yüksek seviye daha küçük ve daha yavaştır; hiçbir seviyede veri kaybolmaz"
 
-# crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
+# crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
 "Fast" = "Hızlı"
 
 # crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
@@ -4575,7 +4575,7 @@
 # crates/captare/src/ui/main_window/pages/settings.rs
 "See-Through" = "Yarı saydam"
 
-# crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools/body.rs
+# crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools/body.rs
 "High" = "Yüksek"
 
 # crates/captare/src/ui/main_window/pages/settings.rs

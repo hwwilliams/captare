@@ -569,6 +569,7 @@ mod tests {
         // Shrunk to fit: a copy of exactly the screen pixels it covers.
         assert_eq!(f(0.5, (3840.0, 2160.0)), Some(Fine::Down(1920, 1080)));
         assert_eq!(f(0.4, (969.0, 725.0)), Some(Fine::Down(388, 290)));
+        assert_eq!(fine_copy(0.5, (3840.0, 2160.0), Smooth), Some(Fine::Down(1920, 1080)), "Smooth is for zooming in only");
         assert_eq!(f(0.1, (20_000.0, 20_000.0)), None, "too big to decode for the preview");
         // Zoomed in: blocks.
         assert_eq!(f(2.0, (300.0, 200.0)), Some(Fine::Blocks(2)));

@@ -3336,7 +3336,7 @@
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Higher is smaller and slower; nothing is lost at any level" = "높을수록 더 작고 느려집니다. 어떤 수준에서도 손실은 없습니다"
 
-# crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
+# crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
 "Fast" = "빠름"
 
 # crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/options.rs, crates/captare/src/ui/tools_extra/ui.rs
@@ -4575,7 +4575,7 @@
 # crates/captare/src/ui/main_window/pages/settings.rs
 "See-Through" = "반투명"
 
-# crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools/body.rs
+# crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools/body.rs
 "High" = "높음"
 
 # crates/captare/src/ui/main_window/pages/settings.rs
