@@ -197,8 +197,101 @@ fn draw(dc: windows::Win32::Graphics::Gdi::HDC, img: &RgbaImage, l: &Layout, nam
     Ok(())
 }
 
+/// Print `img`, after macOS's print dialog (`ask`) or on the default printer right away.
+/// `Ok(false)`: the dialog was cancelled (macOS reports a printing problem itself).
+#[cfg(target_os = "macos")]
+pub fn print(img: &RgbaImage, l: &Layout, ask: bool, name: &str) -> anyhow::Result<bool> {
+    mac::print(img, l, ask, name)
+}
+
+#[cfg(target_os = "macos")]
+mod mac {
+    use super::{Layout, Paper, Placed, place};
+    use anyhow::Context as _;
+    use image::RgbaImage;
+    use objc2::{MainThreadMarker, MainThreadOnly};
+    use objc2_app_kit::{NSImage, NSImageScaling, NSImageView, NSPrintInfo, NSPrintOperation, NSView};
+    use objc2_core_foundation::{CFRunLoop, kCFRunLoopCommonModes};
+    use objc2_foundation::{NSCopying, NSData, NSPoint, NSRect, NSSize, NSString};
+
+    /// AppKit prints from the main thread only, and Captare prints from a background one.
+    fn on_main<T: Send + 'static>(f: impl FnOnce(MainThreadMarker) -> T + Send + 'static) -> anyhow::Result<T> {
+        if let Some(mtm) = MainThreadMarker::new() {
+            return Ok(f(mtm));
+        }
+        let (tx, rx) = std::sync::mpsc::channel();
+        let f = std::cell::Cell::new(Some(f));
+        let block = block2::RcBlock::new(move || {
+            if let (Some(f), Some(mtm)) = (f.take(), MainThreadMarker::new()) {
+                let _ = tx.send(f(mtm));
+            }
+        });
+        // The run loop, not the main dispatch queue: a dialog run from that queue would
+        // hold up everything else waiting in it.
+        let main = CFRunLoop::main().context("no main run loop")?;
+        // SAFETY: a constant of the system; the block owns what it uses, all of it `Send`.
+        unsafe { main.perform_block(kCFRunLoopCommonModes.map(|m| m.as_ref()), Some(&block)) };
+        main.wake_up();
+        rx.recv().context("printing stopped")
+    }
+
+    /// The default printer's paper, in points (72 to an inch).
+    fn paper() -> Paper {
+        let info = NSPrintInfo::sharedPrintInfo();
+        let (size, area) = (info.paperSize(), info.imageablePageBounds());
+        let points = |v: f64| v.round() as i32;
+        Paper {
+            width: points(size.width),
+            height: points(size.height),
+            dpi: (72, 72),
+            // AppKit counts from the bottom, `Paper` from the top.
+            edge: (points(area.origin.x), points(size.height - area.origin.y - area.size.height)),
+            printable: (points(area.size.width), points(area.size.height)),
+        }
+    }
+
+    pub fn print(img: &RgbaImage, l: &Layout, ask: bool, name: &str) -> anyhow::Result<bool> {
+        let paper = on_main(|_| paper())?;
+        let at = place(img.width(), img.height(), &paper, l);
+        log::debug!("printing {}×{} at {at:?} on {paper:?}", img.width(), img.height());
+        let turned = at.turned.then(|| image::imageops::rotate90(img));
+        let mut png = Vec::new();
+        image::DynamicImage::ImageRgba8(turned.unwrap_or_else(|| img.clone())).write_to(&mut std::io::Cursor::new(&mut png), image::ImageFormat::Png)?;
+        let name = name.to_string();
+        on_main(move |mtm| run(mtm, &png, paper, at, ask, &name))?
+    }
+
+    /// One page: a view as large as the paper, with the picture where [`place`] put it.
+    fn run(mtm: MainThreadMarker, png: &[u8], paper: Paper, at: Placed, ask: bool, name: &str) -> anyhow::Result<bool> {
+        let image = NSImage::initWithData(mtm.alloc(), &NSData::with_bytes(png)).context("macOS can't read the picture")?;
+        let page = NSSize::new(paper.width.into(), paper.height.into());
+        let size = NSSize::new(at.w.into(), at.h.into());
+        let origin = NSPoint::new((paper.edge.0 + at.x).into(), (paper.height - paper.edge.1 - at.y - at.h).into());
+        let picture = NSImageView::initWithFrame(NSImageView::alloc(mtm), NSRect::new(origin, size));
+        picture.setImage(Some(&image));
+        picture.setImageScaling(NSImageScaling::ScaleAxesIndependently);
+        let view = NSView::initWithFrame(NSView::alloc(mtm), NSRect::new(NSPoint::new(0.0, 0.0), page));
+        view.addSubview(&picture);
+        // A copy, so that nothing stays changed in the shared settings.
+        let info = NSPrintInfo::sharedPrintInfo().copy();
+        info.setLeftMargin(0.0);
+        info.setRightMargin(0.0);
+        info.setTopMargin(0.0);
+        info.setBottomMargin(0.0);
+        info.setHorizontallyCentered(false);
+        info.setVerticallyCentered(false);
+        // Other paper chosen in the dialog: the whole page still fits it.
+        info.setHorizontalPagination(objc2_app_kit::NSPrintingPaginationMode::Fit);
+        info.setVerticalPagination(objc2_app_kit::NSPrintingPaginationMode::Fit);
+        let job = NSPrintOperation::printOperationWithView_printInfo(&view, &info);
+        job.setJobTitle(Some(&NSString::from_str(name)));
+        job.setShowsPrintPanel(ask);
+        Ok(job.runOperation())
+    }
+}
+
 /// Print `img` on the default printer with CUPS' `lp` (there is no dialog to ask with).
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "macos")))]
 pub fn print(img: &RgbaImage, l: &Layout, _ask: bool, name: &str) -> anyhow::Result<bool> {
     use std::io::Write as _;
     let mut png = Vec::new();
