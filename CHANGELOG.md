@@ -15,6 +15,9 @@ About page and, when there is an update, in the update window.
 - Analyze Image no longer offers Amazon Web Services (Amazon Bedrock). If your settings name it,
   Analyze Image says so: choose another provider there, then click Save Settings. Captare
   doesn't delete the Bedrock keys you saved, so deactivate them in AWS if nothing else uses them
+- The **Magnifier Scroll Action** setting. In the capture overlay, scrolling zooms the
+  magnifier and `Ctrl` with scrolling changes how many pixels it shows. If you had chosen
+  Resize, hold `Ctrl` to resize
 
 ## 0.1.48 - 2026-12-29
 

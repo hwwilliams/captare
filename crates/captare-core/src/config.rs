@@ -830,8 +830,6 @@ pub struct RegionSettings {
     pub magnifier_grid: bool,
     /// Outer magnifier size in pixels (0 = automatic from pixels × zoom, else 50–500).
     pub magnifier_size: u32,
-    /// What scrolling the mouse wheel does while the magnifier is visible.
-    pub magnifier_scroll: MagnifierScroll,
     pub show_crosshair: bool,
     /// Crosshair centered on the cursor across the screen (separate from full-screen lines).
     pub show_center_crosshair: bool,
@@ -879,7 +877,6 @@ impl Default for RegionSettings {
             magnifier_zoom: 10,
             magnifier_grid: true,
             magnifier_size: 0,
-            magnifier_scroll: MagnifierScroll::Zoom,
             show_crosshair: false,
             show_center_crosshair: false,
             show_screen_crosshair: false,
@@ -946,15 +943,6 @@ impl RegionClick {
         RegionClick::SwapToolType,
         RegionClick::CaptureSelection,
     ];
-}
-
-/// What the mouse wheel controls on the region capture magnifier.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(rename_all = "snake_case")]
-pub enum MagnifierScroll {
-    #[default]
-    Zoom,
-    Resize,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -3000,6 +2988,18 @@ mod tests {
         c.output.second_dir = "/mnt/other".into();
         let back = Config::parse(&toml::to_string(&c).unwrap()).unwrap();
         assert_eq!(back.output.spare_dirs()[0], PathBuf::from("/mnt/other"));
+    }
+
+    #[test]
+    fn a_removed_magnifier_setting_is_ignored_in_older_settings_files() {
+        let c = Config::parse(concat!(
+            "[region]\nmagnifier_scroll = \"resize\"\nmagnifier_zoom = 14\n",
+            "[[workflows]]\nname = \"W\"\naction = { action = \"capture\", arg = \"region\" }\n",
+            "[workflows.task.region]\nmagnifier_scroll = \"zoom\"\nmagnifier_zoom = 8\n",
+        ))
+        .unwrap();
+        assert_eq!(c.region.magnifier_zoom, 14);
+        assert_eq!(c.workflows[0].task.as_ref().and_then(|t| t.region.as_ref()).unwrap().magnifier_zoom, 8);
     }
 
     #[test]

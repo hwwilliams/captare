@@ -1085,12 +1085,6 @@ impl TaskWindow {
                         self.step("magsize", if r.magnifier_size == 0 { tr("Auto").into() } else { format!("{} px", r.magnifier_size) }, 60.0, G, |c, dir, shift| c.region.magnifier_size = stepped(c.region.magnifier_size, dir, if shift { 50 } else { 10 }, 0, 500), t, cx),
                         t,
                     ))
-                    .child(row(
-                        tr("Magnifier Scroll Action"),
-                        Some(tr("Hold Ctrl to flip between Zoom and Resize")),
-                        self.choose("magscroll", &[(captare_core::config::MagnifierScroll::Zoom, tr("Zoom")), (captare_core::config::MagnifierScroll::Resize, tr("Resize"))], &r.magnifier_scroll, G, |c, v| c.region.magnifier_scroll = v, t),
-                        t,
-                    ))
                 }),
             card(Some(tr("Screen Color Picker")), t)
                 .child(row(tr("Copy Format"), Some("$hex $HEX $r $g $b $a $h $s $v $c $m $y $k $decimal"), div().w(px(240.0)).max_w_full().child(color), t))

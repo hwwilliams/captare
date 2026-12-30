@@ -1629,7 +1629,7 @@
 # crates/captare/src/ui/editor/dialogs.rs, captare-core: ImageEffect::name (Image Effects), captare-core: image effect parameter (Image Effects)
 "Scale" = "Scale"
 
-# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/task_settings/pages.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
+# crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_extra/ui.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, captare-core: ImageEffect::name (Image Effects)
 "Resize" = "Resize"
 
 # crates/captare/src/ui/editor/dialogs.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
@@ -6578,15 +6578,6 @@
 "0 sizes automatically from pixels × zoom" = "0 sizes automatically from pixels × zoom"
 
 # crates/captare/src/ui/task_settings/pages.rs
-"Magnifier Scroll Action" = "Magnifier Scroll Action"
-
-# crates/captare/src/ui/task_settings/pages.rs
-"Hold Ctrl to flip between Zoom and Resize" = "Hold Ctrl to flip between Zoom and Resize"
-
-# crates/captare/src/ui/task_settings/pages.rs, captare-core: image effect parameter (Image Effects)
-"Zoom" = "Zoom"
-
-# crates/captare/src/ui/task_settings/pages.rs
 "Copy Format" = "Copy Format"
 
 # crates/captare/src/ui/task_settings/pages.rs
@@ -10503,6 +10494,9 @@
 
 # captare-core: image effect parameter (Image Effects)
 "Segments" = "Segments"
+
+# captare-core: image effect parameter (Image Effects)
+"Zoom" = "Zoom"
 
 # captare-core: image effect parameter (Image Effects)
 "Smudge" = "Smudge"

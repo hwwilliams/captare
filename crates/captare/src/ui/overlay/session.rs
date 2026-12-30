@@ -676,8 +676,7 @@ impl Session {
             self.follow_edges();
             return cx.notify();
         }
-        let resize_mode = (self.settings.magnifier_scroll == captare_core::config::MagnifierScroll::Resize) ^ (ev.modifiers.control || ev.modifiers.platform);
-        if resize_mode {
+        if ev.modifiers.control || ev.modifiers.platform {
             let cur = self.settings.magnifier_pixels.clamp(5, 41) | 1;
             self.settings.magnifier_pixels = if dy > 0.0 { (cur + 2).min(41) } else { cur.saturating_sub(2).max(5) };
         } else if dy > 0.0 {
