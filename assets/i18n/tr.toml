@@ -6231,6 +6231,9 @@
 "Show copy / save / upload / annotate buttons under the selection" = "Seçimin altında kopyala / kaydet / yükle / açıklama ekle düğmelerini göster"
 
 # crates/captare/src/ui/task_settings/pages.rs
+"Hold Cmd to add regions; they are combined" = "Bölge eklemek için Cmd tuşunu basılı tutun; bölgeler birleştirilir"
+
+# crates/captare/src/ui/task_settings/pages.rs
 "Hold Ctrl to add regions; they are combined" = "Bölge eklemek için Ctrl tuşunu basılı tutun; bölgeler birleştirilir"
 
 # crates/captare/src/ui/task_settings/pages.rs

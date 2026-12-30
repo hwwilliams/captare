@@ -6245,6 +6245,9 @@
 "Show copy / save / upload / annotate buttons under the selection" = "Afficher les boutons copier / enregistrer / envoyer / annoter sous la sélection"
 
 # crates/captare/src/ui/task_settings/pages.rs
+"Hold Cmd to add regions; they are combined" = "Maintenez Cmd pour ajouter des régions ; elles sont combinées"
+
+# crates/captare/src/ui/task_settings/pages.rs
 "Hold Ctrl to add regions; they are combined" = "Maintenez Ctrl pour ajouter des régions ; elles sont combinées"
 
 # crates/captare/src/ui/task_settings/pages.rs

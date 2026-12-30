@@ -6246,6 +6246,9 @@
 "Show copy / save / upload / annotate buttons under the selection" = "選択範囲の下にコピー / 保存 / アップロード / 注釈ボタンを表示"
 
 # crates/captare/src/ui/task_settings/pages.rs
+"Hold Cmd to add regions; they are combined" = "Cmd を押しながら領域を追加します。領域は結合されます"
+
+# crates/captare/src/ui/task_settings/pages.rs
 "Hold Ctrl to add regions; they are combined" = "Ctrl を押しながら領域を追加します。領域は結合されます"
 
 # crates/captare/src/ui/task_settings/pages.rs
