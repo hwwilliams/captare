@@ -242,6 +242,10 @@ pub fn run(initial: Option<Command>, background: bool, replace: bool) {
             }
             None => {}
         }
+        // Last, so it is in front of what opened above.
+        if !captare_capture::permission::screen_recording_allowed() {
+            commands.send(Command::ExplainScreenRecording);
+        }
         if wait_for_tray {
             watch_for_tray(nothing_to_show, cx);
         }
@@ -904,7 +908,7 @@ pub fn dispatch(cmd: Command, reply: Option<crate::command::Responder>, from: &s
     crate::ui::window::mark_command();
     crate::stall::awake();
     // What Captare does by itself, and what a script asks again and again, only in detail.
-    let quiet = matches!(cmd, Command::Toast { .. } | Command::ShowMessage { .. } | Command::TrayMenu { .. } | Command::Status | Command::WaitForOverlay);
+    let quiet = matches!(cmd, Command::Toast { .. } | Command::ShowMessage { .. } | Command::ExplainScreenRecording | Command::TrayMenu { .. } | Command::Status | Command::WaitForOverlay);
     log::log!(if quiet { log::Level::Debug } else { log::Level::Info }, "command from {from}: {cmd}");
     let started = std::time::Instant::now();
     // Without an open window nothing said that the system switched to dark or light.
@@ -1012,6 +1016,7 @@ fn dispatch_inner(cmd: Command, reply: Option<crate::command::Responder>, cx: &m
         }
         Command::TrayMenu { x, y } => ui::tray_menu::open(x, y, cx),
         Command::Welcome => ui::welcome::open(cx),
+        Command::ExplainScreenRecording => ui::screen_permission::explain(cx),
         Command::ShowMessage { heading, message } => ui::dialogs::show_message(&heading, &message, cx),
         Command::Toast { spec } => ui::toast::show(*spec, cx),
         Command::SetTrayStyle { style } => {

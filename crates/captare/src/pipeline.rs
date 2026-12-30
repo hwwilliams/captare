@@ -282,6 +282,10 @@ pub fn error(title: &str, err: &anyhow::Error, cx: &App) {
         return;
     }
     log::error!("{}{title}: {err:#}", trail::current());
+    // Said in a window of its own, with a button to the setting.
+    if err.downcast_ref::<captare_capture::permission::ScreenRecordingRefused>().is_some() {
+        return AppState::get(cx).commands.send(Command::ExplainScreenRecording);
+    }
     show_error(title, err, cx);
 }
 
