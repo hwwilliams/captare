@@ -1075,7 +1075,7 @@ impl TaskWindow {
                     ))
                     .child(row(
                         tr("Magnifier Zoom"),
-                        None,
+                        Some(tr("During a capture, scroll to zoom and Ctrl+scroll to resize the magnifier")),
                         self.choose("magzoom", &[(6u32, "6×"), (8, "8×"), (10, "10×"), (14, "14×"), (20, "20×")], &r.magnifier_zoom, G, |c, v| c.region.magnifier_zoom = v, t),
                         t,
                     ))

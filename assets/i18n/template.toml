@@ -6572,6 +6572,9 @@
 "Thin lines between the magnified pixels, as in ShareX. Off: the pixels touch, as on the outer edge of the round magnifier" = "Thin lines between the magnified pixels, as in ShareX. Off: the pixels touch, as on the outer edge of the round magnifier"
 
 # crates/captare/src/ui/task_settings/pages.rs
+"During a capture, scroll to zoom and Ctrl+scroll to resize the magnifier" = "During a capture, scroll to zoom and Ctrl+scroll to resize the magnifier"
+
+# crates/captare/src/ui/task_settings/pages.rs
 "Magnifier Size" = "Magnifier Size"
 
 # crates/captare/src/ui/task_settings/pages.rs

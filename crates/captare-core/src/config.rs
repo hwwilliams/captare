@@ -3000,6 +3000,7 @@ mod tests {
         .unwrap();
         assert_eq!(c.region.magnifier_zoom, 14);
         assert_eq!(c.workflows[0].task.as_ref().and_then(|t| t.region.as_ref()).unwrap().magnifier_zoom, 8);
+        assert!(!toml::to_string(&c).unwrap().contains("magnifier_scroll"));
     }
 
     #[test]
