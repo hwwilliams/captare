@@ -5269,6 +5269,21 @@
 # crates/captare/src/ui/same_names.rs
 "Name {n} File" = { one = "Nommer {n} fichier", other = "Nommer les {n} fichiers" }
 
+# crates/captare/src/ui/screen_permission.rs
+"Captare can't record the screen yet" = "Captare ne peut pas encore enregistrer l’écran"
+
+# crates/captare/src/ui/screen_permission.rs
+"Screen Recording Permission" = "Autorisation d’enregistrement de l’écran"
+
+# crates/captare/src/ui/screen_permission.rs
+"Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again." = "Activez Captare dans Réglages Système > Confidentialité et sécurité > Enregistrement de l’écran et de l’audio système. Quittez ensuite Captare et rouvrez-le."
+
+# crates/captare/src/ui/screen_permission.rs
+"Open System Settings" = "Ouvrir les Réglages Système"
+
+# crates/captare/src/ui/screen_permission.rs
+"Not Now" = "Plus tard"
+
 # crates/captare/src/ui/scroll_capture.rs
 "Scrolling capture" = "Capture avec défilement"
 

@@ -5270,6 +5270,21 @@
 # crates/captare/src/ui/same_names.rs
 "Name {n} File" = { one = "Назвати {n} файл", few = "Назвати всі {n} файли", many = "Назвати всі {n} файлів", other = "Назвати всі {n} файлу" }
 
+# crates/captare/src/ui/screen_permission.rs
+"Captare can't record the screen yet" = "Captare ще не може записувати екран"
+
+# crates/captare/src/ui/screen_permission.rs
+"Screen Recording Permission" = "Дозвіл на запис екрана"
+
+# crates/captare/src/ui/screen_permission.rs
+"Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again." = "Увімкніть Captare у «Системні параметри» > «Приватність і безпека» > «Запис екрана та системного аудіо». Потім завершіть Captare і відкрийте його знову."
+
+# crates/captare/src/ui/screen_permission.rs
+"Open System Settings" = "Відкрити Системні параметри"
+
+# crates/captare/src/ui/screen_permission.rs
+"Not Now" = "Не зараз"
+
 # crates/captare/src/ui/scroll_capture.rs
 "Scrolling capture" = "Захоплення з прокручуванням"
 

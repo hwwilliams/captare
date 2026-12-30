@@ -29,6 +29,7 @@ pub mod desktop;
 pub mod file_manager;
 pub mod hotkeys;
 pub mod notify;
+pub mod permission;
 pub mod portal;
 pub mod print;
 pub mod record;
