@@ -157,7 +157,7 @@
 # crates/captare/src/archiving.rs
 "Archiving is running in another Captare" = "Archiveren is bezig in een andere Captare"
 
-# crates/captare/src/archiving.rs, crates/captare/src/archiving_remote.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
+# crates/captare/src/archiving.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
 "Cancelled" = "Geannuleerd"
 
 # crates/captare/src/archiving.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs
@@ -171,9 +171,6 @@
 
 # crates/captare/src/archiving.rs
 "{count} archived files couldn't be deleted; Captare tries again on the next run" = "{count} gearchiveerde bestanden konden niet worden verwijderd; Captare probeert het bij de volgende keer opnieuw"
-
-# crates/captare/src/archiving.rs
-"{n} file is too large to archive on its destination" = { one = "{n} bestand is te groot om op zijn bestemming te archiveren", other = "{n} bestanden zijn te groot om op hun bestemming te archiveren" }
 
 # crates/captare/src/archiving.rs
 "Locked with classic keys: no post-quantum key is set" = "Vergrendeld met klassieke sleutels: er is geen post-quantumsleutel ingesteld"
@@ -3371,9 +3368,6 @@
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Archive the recordings folder" = "De map met opnamen archiveren"
-
-# crates/captare/src/ui/main_window/pages/archive.rs
-"Archive the old files Captare uploaded there, in place. Their links stop working; the files stay in the Archive viewer" = "De oude bestanden die Captare daarheen heeft geüpload ter plekke archiveren. Hun links werken dan niet meer; de bestanden blijven in de archiefviewer"
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Encrypt Archives" = "Archieven versleutelen"

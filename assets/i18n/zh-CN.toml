@@ -157,7 +157,7 @@
 # crates/captare/src/archiving.rs
 "Archiving is running in another Captare" = "另一个 Captare 正在进行归档"
 
-# crates/captare/src/archiving.rs, crates/captare/src/archiving_remote.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
+# crates/captare/src/archiving.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
 "Cancelled" = "已取消"
 
 # crates/captare/src/archiving.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs
@@ -171,9 +171,6 @@
 
 # crates/captare/src/archiving.rs
 "{count} archived files couldn't be deleted; Captare tries again on the next run" = "{count} 个已归档的文件无法删除;Captare 将在下次运行时重试"
-
-# crates/captare/src/archiving.rs
-"{n} file is too large to archive on its destination" = { other = "{n} 个文件过大，无法在其上传目标上归档" }
 
 # crates/captare/src/archiving.rs
 "Locked with classic keys: no post-quantum key is set" = "已使用传统密钥锁定：未设置后量子密钥"
@@ -3371,9 +3368,6 @@
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Archive the recordings folder" = "归档录屏文件夹"
-
-# crates/captare/src/ui/main_window/pages/archive.rs
-"Archive the old files Captare uploaded there, in place. Their links stop working; the files stay in the Archive viewer" = "就地归档 Captare 上传到该处的旧文件。其链接将失效；文件仍保留在归档查看器中"
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Encrypt Archives" = "加密归档文件"

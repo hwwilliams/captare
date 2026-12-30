@@ -49,8 +49,6 @@ pub struct Summary {
     pub kept: usize,
     /// Files that are in an archive but couldn't be deleted (tried again on the next run).
     pub not_deleted: usize,
-    /// Files on destinations too large to be archived there.
-    pub too_large: usize,
     pub bytes_in: u64,
     pub bytes_out: u64,
     pub errors: Vec<String>,
@@ -105,9 +103,8 @@ pub fn kind_of(name: &str) -> EntryKind {
     }
 }
 
-/// Archive everything old enough, here and on the chosen destinations (`remote`; `None`
-/// skips them). Blocking; `history` gets a record of every packed file.
-pub fn run_blocking(cfg: &Config, lock: Lock, history: &Mutex<History>, remote: Option<&crate::archiving_remote::Env>, progress: &dyn Fn(&str)) -> Summary {
+/// Archive everything old enough. Blocking; `history` gets a record of every packed file.
+pub fn run_blocking(cfg: &Config, lock: Lock, history: &Mutex<History>, secrets: &Secrets, progress: &dyn Fn(&str)) -> Summary {
     let mut s = Summary::default();
     let t = std::time::Instant::now();
     // Where files went must outlive this run, or nothing would find them again.
@@ -145,7 +142,7 @@ pub fn run_blocking(cfg: &Config, lock: Lock, history: &Mutex<History>, remote: 
         }
     };
     log::info!(
-        "archiving captures older than {} days as {:?}, level {:?}, {}: {} archive(s) to make from {}; destinations: {}",
+        "archiving captures older than {} days as {:?}, level {:?}, {}: {} archive(s) to make from {}",
         cfg.archive.older_than_days,
         cfg.archive.format,
         cfg.archive.level,
@@ -155,20 +152,15 @@ pub fn run_blocking(cfg: &Config, lock: Lock, history: &Mutex<History>, remote: 
             Lock::Keys { keys, preferred, .. } => format!("locked to {} key(s), {preferred:?} preferred", keys.len()),
         },
         groups.len(),
-        if roots.is_empty() { "no folder".to_string() } else { roots.iter().map(|r| r.display().to_string()).collect::<Vec<_>>().join(", ") },
-        match remote {
-            None => "left out".to_string(),
-            Some(_) if cfg.archive.destinations.is_empty() => "none".to_string(),
-            Some(_) => cfg.archive.destinations.join(", "),
-        }
+        if roots.is_empty() { "no folder".to_string() } else { roots.iter().map(|r| r.display().to_string()).collect::<Vec<_>>().join(", ") }
     );
     let opts = Options { format: cfg.archive.format, level: cfg.archive.level, lock };
     let password = match &opts.lock {
         Lock::Password(p) => Some(p.clone()),
-        _ => remote.and_then(|e| e.secrets.get(PASSWORD_KEY)).map(|p| SecretString::from(p.to_string())),
+        _ => secrets.get(PASSWORD_KEY).map(|p| SecretString::from(p.to_string())),
     };
     let opener = Opener { unlock: Unlock { password, key_file: cfg.archive.key_file.clone() }, scratch: work_dir().join("check") };
-    let known = match archived_before(history, None) {
+    let known = match archived_before(history) {
         Ok(k) => k,
         Err(e) => {
             log::log!(level(log::Level::Error), "nothing is archived: earlier archives can't be looked up: {e:#}");
@@ -186,16 +178,8 @@ pub fn run_blocking(cfg: &Config, lock: Lock, history: &Mutex<History>, remote: 
         archive_group(g, &opts, &known, &opener, cfg.archive.encryption == ArchiveEncryption::PostQuantum, history, &cfg.integrity, &mut s);
     }
     let _ = std::fs::remove_dir_all(&opener.scratch);
-    if let Some(env) = remote {
-        for id in &cfg.archive.destinations {
-            if CANCEL.load(Ordering::Relaxed) {
-                break;
-            }
-            crate::archiving_remote::run_destination(env, id, &opts, history, &CANCEL, progress, &mut s);
-        }
-    }
     log::info!(
-        "archiving ended after {} ms: {} files into {} archives, {} → {} bytes; {} changed and kept, {} not deleted, {} too large, {} error(s){}",
+        "archiving ended after {} ms: {} files into {} archives, {} → {} bytes; {} changed and kept, {} not deleted, {} error(s){}",
         ms(t),
         s.files,
         s.archives,
@@ -203,7 +187,6 @@ pub fn run_blocking(cfg: &Config, lock: Lock, history: &Mutex<History>, remote: 
         s.bytes_out,
         s.kept,
         s.not_deleted,
-        s.too_large,
         s.errors.len(),
         if s.classic_fallback { "; locked with classic keys, no post-quantum key is set" } else { "" }
     );
@@ -226,13 +209,13 @@ pub fn plan(roots: &[PathBuf], older_than_days: u32, history: &Mutex<History>) -
 }
 
 /// Files already in archives by name, size and date (ms), with their archives.
-pub type ArchivedBefore = HashMap<(String, u64, i64), Vec<ArchivedFile>>;
+type ArchivedBefore = HashMap<(String, u64, i64), Vec<ArchivedFile>>;
 
-/// What earlier runs archived on this computer, or on the destination `dest`.
-pub fn archived_before(history: &Mutex<History>, dest: Option<&str>) -> Result<ArchivedBefore> {
+/// What earlier runs archived on this computer.
+fn archived_before(history: &Mutex<History>) -> Result<ArchivedBefore> {
     let files = history.lock().map_err(|_| anyhow::anyhow!("the history database is unavailable"))?.archived_files(None)?;
     let mut out = ArchivedBefore::new();
-    for f in files.into_iter().filter(|f| f.remote.as_ref().map(|r| r.dest.as_str()) == dest) {
+    for f in files.into_iter().filter(|f| f.remote.is_none()) {
         out.entry((f.member.clone(), f.size, f.modified.timestamp_millis())).or_default().push(f);
     }
     Ok(out)
@@ -408,7 +391,7 @@ pub fn run(manual: bool, cx: &mut App) {
         }
     };
     let history = AppState::get(cx).history.clone();
-    let env = crate::archiving_remote::Env { registry: AppState::get(cx).registry.clone(), config: cfg.clone(), secrets: AppState::get(cx).secrets.clone() };
+    let secrets = AppState::get(cx).secrets.clone();
     // The run marks itself as running once it starts: then show its Cancel button.
     cx.spawn(async move |cx| {
         cx.background_executor().timer(Duration::from_millis(300)).await;
@@ -416,10 +399,9 @@ pub fn run(manual: bool, cx: &mut App) {
     })
     .detach();
     cx.spawn(async move |cx| {
-        let s = cx.background_spawn(async move { run_blocking(&cfg, lock, &history, Some(&env), &|_| {}) }).await;
+        let s = cx.background_spawn(async move { run_blocking(&cfg, lock, &history, &secrets, &|_| {}) }).await;
         cx.update(|cx| {
             cx.refresh_windows();
-            crate::ui::tools_remote::save_secrets(captare_upload::browse::take_updated_secrets(), cx);
             report(&s, manual, cx);
             crate::ui::history_window::refresh(cx);
             crate::ui::archive_window::refresh(cx);
@@ -436,9 +418,6 @@ fn report(s: &Summary, manual: bool, cx: &App) {
     }
     if s.not_deleted > 0 {
         notes.push(trf!("{count} archived files couldn't be deleted; Captare tries again on the next run", count = s.not_deleted));
-    }
-    if s.too_large > 0 {
-        notes.push(trn!("{n} file is too large to archive on its destination", "{n} files are too large to archive on their destination", s.too_large));
     }
     if s.classic_fallback {
         notes.push(tr("Locked with classic keys: no post-quantum key is set").to_string());
@@ -698,7 +677,7 @@ mod tests {
 
     fn run_with(root: &Path, opts: &Options, unlock: &Unlock, history: &Mutex<History>) -> Summary {
         let mut s = Summary::default();
-        let known = archived_before(history, None).unwrap();
+        let known = archived_before(history).unwrap();
         remember_all(root, history);
         for g in plan(&[root.to_path_buf()], 90, history).unwrap() {
             let opener = Opener { unlock: unlock.clone(), scratch: root.join(".scratch") };
@@ -745,7 +724,7 @@ mod tests {
         let mut cfg = Config::default();
         cfg.output.screenshots_dir = dir.path().to_path_buf();
         cfg.archive.include_recordings = false;
-        let s = run_blocking(&cfg, Lock::None, &Mutex::new(History::open_in_memory().unwrap()), None, &|_| {});
+        let s = run_blocking(&cfg, Lock::None, &Mutex::new(History::open_in_memory().unwrap()), &Secrets::default(), &|_| {});
         assert_eq!((s.archives, s.errors.len()), (0, 1));
         assert!(shot.exists());
     }

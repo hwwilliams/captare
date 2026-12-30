@@ -497,10 +497,10 @@ mod tests {
         assert!(set_value(&c, "general..x", "1").is_err());
         assert!(set_value(&c, "ai.api_key", "sk-123").is_err(), "credentials are refused");
         // Lists can be emptied, also when they are empty already.
-        let n = set_value(&c, "archive.destinations", "[\"webdav\"]").unwrap();
-        assert_eq!(n.archive.destinations, ["webdav"]);
-        assert!(set_value(&n, "archive.destinations", "[]").unwrap().archive.destinations.is_empty());
-        assert!(set_value(&c, "archive.destinations", "[]").is_ok() && set_value(&c, "archive.nope", "[]").is_err());
+        let n = set_value(&c, "archive.public_keys", "[\"age1x\"]").unwrap();
+        assert_eq!(n.archive.public_keys, ["age1x"]);
+        assert!(set_value(&n, "archive.public_keys", "[]").unwrap().archive.public_keys.is_empty());
+        assert!(set_value(&c, "archive.public_keys", "[]").is_ok() && set_value(&c, "archive.nope", "[]").is_err());
         // Arrays by index.
         let n = set_value(&c, "workflows.0.enabled", "false").unwrap();
         assert!(!n.workflows[0].enabled);

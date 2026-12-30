@@ -157,7 +157,7 @@
 # crates/captare/src/archiving.rs
 "Archiving is running in another Captare" = "El archivado está en curso en otra instancia de Captare"
 
-# crates/captare/src/archiving.rs, crates/captare/src/archiving_remote.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
+# crates/captare/src/archiving.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
 "Cancelled" = "Cancelado"
 
 # crates/captare/src/archiving.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs
@@ -171,9 +171,6 @@
 
 # crates/captare/src/archiving.rs
 "{count} archived files couldn't be deleted; Captare tries again on the next run" = "No se pudieron eliminar {count} archivos ya archivados; Captare lo intentará de nuevo en la próxima ejecución"
-
-# crates/captare/src/archiving.rs
-"{n} file is too large to archive on its destination" = { one = "{n} archivo es demasiado grande para archivarlo en su destino", other = "{n} archivos son demasiado grandes para archivarlos en su destino" }
 
 # crates/captare/src/archiving.rs
 "Locked with classic keys: no post-quantum key is set" = "Bloqueado con claves clásicas: no hay ninguna clave poscuántica configurada"
@@ -3371,9 +3368,6 @@
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Archive the recordings folder" = "Archivar la carpeta de grabaciones"
-
-# crates/captare/src/ui/main_window/pages/archive.rs
-"Archive the old files Captare uploaded there, in place. Their links stop working; the files stay in the Archive viewer" = "Archiva allí mismo los archivos antiguos que Captare subió. Sus enlaces dejan de funcionar; los archivos siguen en el visor de archivado"
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Encrypt Archives" = "Cifrar archivos comprimidos"

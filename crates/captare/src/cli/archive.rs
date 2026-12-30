@@ -20,18 +20,6 @@ fn count(n: usize, what: &str) -> String {
     format!("{n} {what}{}", if n == 1 { "" } else { "s" })
 }
 
-/// Keep tokens a destination refreshed while archiving.
-fn save_updated_secrets() {
-    let updated = captare_upload::browse::take_updated_secrets();
-    if updated.is_empty() {
-        return;
-    }
-    match crate::headless::store_updated_secrets(&updated) {
-        Ok(()) => super::run::tell_running(crate::command::Command::ReloadSecrets),
-        Err(e) => log::error!("{e:#}"),
-    }
-}
-
 pub fn run(a: &ArchiveArgs, out: Out) -> anyhow::Result<()> {
     match &a.cmd {
         Some(ArchiveCmd::List { files, search }) => return list(*files || search.is_some(), search.as_deref(), out),
@@ -62,12 +50,11 @@ pub fn run(a: &ArchiveArgs, out: Out) -> anyhow::Result<()> {
         }
         return Ok(());
     }
-    let lock = crate::archiving::lock(&cfg, &Secrets::load())?;
+    let secrets = Secrets::load();
+    let lock = crate::archiving::lock(&cfg, &secrets)?;
     let history = Mutex::new(History::open_default()?);
     let quiet = out.quiet || out.json;
-    let secrets = Secrets::load();
-    let env = crate::archiving_remote::Env { registry: std::sync::Arc::new(captare_upload::Registry::load(&cfg)), config: cfg.clone(), secrets };
-    let s = crate::archiving::run_blocking(&cfg, lock, &history, Some(&env), &|name| {
+    let s = crate::archiving::run_blocking(&cfg, lock, &history, &secrets, &|name| {
         if !quiet {
             eprintln!("Archiving {name}…");
         }
@@ -78,12 +65,11 @@ pub fn run(a: &ArchiveArgs, out: Out) -> anyhow::Result<()> {
             "files": s.files,
             "kept": s.kept,
             "not_deleted": s.not_deleted,
-            "too_large": s.too_large,
             "bytes_before": s.bytes_in,
             "bytes_after": s.bytes_out,
             "errors": s.errors,
         }));
-    } else if s.archives == 0 && s.files + s.kept + s.not_deleted + s.too_large == 0 && s.errors.is_empty() {
+    } else if s.archives == 0 && s.files + s.kept + s.not_deleted == 0 && s.errors.is_empty() {
         out.info("Nothing is old enough to archive");
     } else if s.archives > 0 {
         out.line(format!(
@@ -97,13 +83,12 @@ pub fn run(a: &ArchiveArgs, out: Out) -> anyhow::Result<()> {
         out.line(format!("Deleted {}, archived before", count(s.files, "file")));
     }
     if !out.json {
-        for (n, what) in [(s.kept, "changed after packing and kept"), (s.not_deleted, "archived but not deleted; the next run tries again"), (s.too_large, "too large to archive on the destination")] {
+        for (n, what) in [(s.kept, "changed after packing and kept"), (s.not_deleted, "archived but not deleted; the next run tries again")] {
             if n > 0 {
                 out.info(format!("{} {what}", count(n, "file")));
             }
         }
     }
-    save_updated_secrets();
     if !s.errors.is_empty() {
         bail!("{}", s.errors.join("\n"));
     }

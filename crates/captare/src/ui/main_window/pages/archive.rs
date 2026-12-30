@@ -62,28 +62,6 @@ impl MainWindow {
             )))
             .child(row(tr("Screenshots"), Some(tr("Archive the screenshots folder")), self.toggle("arch-shots", a.include_screenshots, |c| c.archive.include_screenshots = !c.archive.include_screenshots, t), t))
             .child(row(tr("Recordings"), Some(tr("Archive the recordings folder")), self.toggle("arch-recs", a.include_recordings, |c| c.archive.include_recordings = !c.archive.include_recordings, t), t))
-            .children({
-                // Destinations whose files can be listed, downloaded and deleted.
-                let st = AppState::get(cx);
-                let dests = crate::archiving_remote::usable(&st.registry, &st.config, &st.secrets);
-                dests.into_iter().map(|(id, name)| {
-                    let on = a.destinations.contains(&id);
-                    let id2 = id.clone();
-                    row(
-                        name,
-                        Some(tr("Archive the old files Captare uploaded there, in place. Their links stop working; the files stay in the Archive viewer")),
-                        self.toggle(&format!("arch-dest-{id}"), on, move |c| {
-                            let d = &mut c.archive.destinations;
-                            if let Some(i) = d.iter().position(|x| *x == id2) {
-                                d.remove(i);
-                            } else {
-                                d.push(id2.clone());
-                            }
-                        }, t),
-                        t,
-                    )
-                }).collect::<Vec<_>>()
-            })
             .child(row(
                 tr("Encrypt Archives"),
                 Some(tr("Lock new archives so only you can open them")),

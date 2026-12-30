@@ -307,8 +307,6 @@ impl MainWindow {
                                 // put the service's first account in its place.
                                 let drop = |l: &mut Vec<String>| l.retain(|d| *d != acct_id);
                                 c.task.fallbacks.lists_mut().into_iter().for_each(drop);
-                                // Nor is it archived any more.
-                                drop(&mut c.archive.destinations);
                                 for w in c.workflows.iter_mut() {
                                     if let Some(t) = &mut w.task {
                                         t.fallbacks.lists_mut().into_iter().for_each(drop);

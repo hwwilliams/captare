@@ -3,6 +3,16 @@
 What changed in each version of Captare, newest first. Captare shows this list on its
 About page and, when there is an update, in the update window.
 
+## Unreleased
+
+### Removed
+
+- Archiving uploaded files in place on a server: the switches for each destination in
+  Settings → Archive are gone, and Captare no longer packs files there and deletes the
+  originals. Files on a server that had it turned on now stay as they are. Archives already
+  made there still open in the Archive viewer, and archiving on this computer and backups
+  work as before. `captare archive --json` no longer reports `too_large`
+
 ## 0.1.48 - 2026-12-29
 
 ### Fixed

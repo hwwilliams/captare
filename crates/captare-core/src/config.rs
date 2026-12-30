@@ -2085,9 +2085,6 @@ pub struct ArchiveSettings {
     pub level: ArchiveLevel,
     pub include_screenshots: bool,
     pub include_recordings: bool,
-    /// Destinations (uploader ids) whose old files Captare uploaded are archived there too.
-    #[serde(skip_serializing_if = "Vec::is_empty")]
-    pub destinations: Vec<String>,
     pub encrypt: bool,
     pub encryption: ArchiveEncryption,
     /// Public keys archives are encrypted to (`age1pq1…` post-quantum, `age1…` classic).
@@ -2111,7 +2108,6 @@ impl Default for ArchiveSettings {
             level: ArchiveLevel::default(),
             include_screenshots: true,
             include_recordings: true,
-            destinations: Vec::new(),
             encrypt: false,
             encryption: ArchiveEncryption::default(),
             public_keys: Vec::new(),
@@ -2712,16 +2708,15 @@ impl Config {
                 notes.push("image analysis keeps its current providers and addresses (it has a saved API key)".into());
             }
         }
-        // Archiving deletes the originals: never to archives only someone else can open, nor
-        // on destinations the user didn't choose.
+        // Archiving deletes the originals: never to archives only someone else can open.
         let (new, cur) = (&mut self.archive, &current.archive);
-        if new.public_keys != cur.public_keys || new.key_file != cur.key_file || new.destinations != cur.destinations {
-            if cur.enabled || !cur.public_keys.is_empty() || !cur.destinations.is_empty() {
+        if new.public_keys != cur.public_keys || new.key_file != cur.key_file {
+            if cur.enabled || !cur.public_keys.is_empty() {
                 *new = cur.clone();
-                notes.push("archiving keeps its current settings (the file has other keys or destinations)".into());
+                notes.push("archiving keeps its current settings (the file has other keys)".into());
             } else if new.enabled {
                 new.enabled = false;
-                notes.push("archiving was imported turned off; check its keys and destinations before turning it on".into());
+                notes.push("archiving was imported turned off; check its keys before turning it on".into());
             }
         } else if new.enabled && !cur.enabled {
             notes.push("old captures are now archived automatically".into());
@@ -3323,17 +3318,19 @@ mod tests {
         let notes = c.sanitize_import(&current, &|_| false);
         assert_eq!(c.archive, current.archive);
         assert_eq!(notes.len(), 1, "{notes:?}");
-        // The same keys and destinations: an ordinary import.
+        // The same keys: an ordinary import.
         let mut c = imported.clone();
         c.archive.older_than_days = 30;
         assert!(c.sanitize_import(&imported, &|_| false).is_empty());
         assert!(c.archive.enabled && c.archive.older_than_days == 30);
-        // Files on a destination aren't archived unasked either.
-        let mut c = Config::default();
-        c.archive.enabled = true;
-        c.archive.destinations = vec!["ftp".into()];
-        assert_eq!(c.sanitize_import(&Config::default(), &|_| false).len(), 1);
-        assert!(!c.archive.enabled);
+    }
+
+    /// Files on destinations were archived up to 0.1.48: such a settings file still loads.
+    #[test]
+    fn the_removed_archive_destinations_are_ignored() {
+        let c: Config = toml::from_str("[archive]\nenabled = true\nolder_than_days = 30\ndestinations = [\"ftp\", \"s3@Work\"]\n").unwrap();
+        assert!(c.archive.enabled && c.archive.older_than_days == 30);
+        assert!(!toml::to_string(&c).unwrap().contains("destinations = [\"ftp\""));
     }
 
     #[test]

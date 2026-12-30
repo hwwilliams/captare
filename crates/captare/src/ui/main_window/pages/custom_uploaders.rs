@@ -87,7 +87,7 @@ pub(in crate::ui::main_window) fn reload_registry(renamed: Option<(String, Optio
                 *dest = new.clone().unwrap_or_else(|| fallback.to_string());
             }
         };
-        // Fallback lists and the archive's destinations follow a rename and drop a deleted uploader.
+        // Fallback lists follow a rename and drop a deleted uploader.
         let fix_list = |l: &mut Vec<String>| {
             match &new {
                 Some(n) => l.iter_mut().filter(|d| **d == old).for_each(|d| *d = n.clone()),
@@ -98,7 +98,6 @@ pub(in crate::ui::main_window) fn reload_registry(renamed: Option<(String, Optio
         };
         AppState::update_config(cx, |c| {
             c.task.fallbacks.lists_mut().into_iter().for_each(fix_list);
-            fix_list(&mut c.archive.destinations);
             // Backups follow a rename, and a deleted uploader clears the backup destination.
             if c.backup.destination.as_deref() == Some(old.as_str()) {
                 c.backup.destination = new.clone();

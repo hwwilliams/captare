@@ -142,7 +142,7 @@
 # crates/captare/src/archiving.rs
 "Archiving is running in another Captare" = "다른 Captare에서 아카이브 작업이 실행 중입니다"
 
-# crates/captare/src/archiving.rs, crates/captare/src/archiving_remote.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
+# crates/captare/src/archiving.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
 "Cancelled" = "취소됨"
 
 # crates/captare/src/archiving.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs
@@ -156,9 +156,6 @@
 
 # crates/captare/src/archiving.rs
 "{count} archived files couldn't be deleted; Captare tries again on the next run" = "보관된 파일 {count}개를 삭제하지 못했습니다. 다음 실행 때 다시 시도합니다"
-
-# crates/captare/src/archiving.rs
-"{n} file is too large to archive on its destination" = { other = "파일 {n}개는 너무 커서 업로드 대상에 보관할 수 없습니다" }
 
 # crates/captare/src/archiving.rs
 "Locked with classic keys: no post-quantum key is set" = "기존 키로 잠김: 양자 내성 키가 설정되지 않았습니다"
@@ -3356,9 +3353,6 @@
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Archive the recordings folder" = "녹화 폴더 아카이브"
-
-# crates/captare/src/ui/main_window/pages/archive.rs
-"Archive the old files Captare uploaded there, in place. Their links stop working; the files stay in the Archive viewer" = "Captare가 그곳에 업로드한 오래된 파일을 그 자리에서 아카이브합니다. 링크는 더 이상 작동하지 않지만 파일은 아카이브 뷰어에 남습니다"
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Encrypt Archives" = "아카이브 암호화"

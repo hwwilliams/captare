@@ -142,7 +142,7 @@
 # crates/captare/src/archiving.rs
 "Archiving is running in another Captare" = "Arşivleme başka bir Captare örneğinde çalışıyor"
 
-# crates/captare/src/archiving.rs, crates/captare/src/archiving_remote.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
+# crates/captare/src/archiving.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
 "Cancelled" = "İptal edildi"
 
 # crates/captare/src/archiving.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs
@@ -156,9 +156,6 @@
 
 # crates/captare/src/archiving.rs
 "{count} archived files couldn't be deleted; Captare tries again on the next run" = "Arşivlenen {count} dosya silinemedi; Captare bir sonraki çalıştırmada yeniden dener"
-
-# crates/captare/src/archiving.rs
-"{n} file is too large to archive on its destination" = { other = "{n} dosya, hedefinde arşivlenemeyecek kadar büyük" }
 
 # crates/captare/src/archiving.rs
 "Locked with classic keys: no post-quantum key is set" = "Klasik anahtarlarla kilitlendi: kuantum sonrası anahtar ayarlanmamış"
@@ -3356,9 +3353,6 @@
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Archive the recordings folder" = "Kayıtlar klasörünü arşivle"
-
-# crates/captare/src/ui/main_window/pages/archive.rs
-"Archive the old files Captare uploaded there, in place. Their links stop working; the files stay in the Archive viewer" = "Captare'nin oraya yüklediği eski dosyaları yerinde arşivle. Bağlantıları çalışmayı durdurur; dosyalar Arşiv görüntüleyicisinde kalır"
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Encrypt Archives" = "Arşivleri şifrele"

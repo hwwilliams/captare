@@ -167,17 +167,6 @@ pub struct History {
     indexed: std::cell::Cell<bool>,
 }
 
-/// An upload, as needed to recognise its file on the destination.
-#[derive(Debug, Clone, PartialEq)]
-pub struct Uploaded {
-    pub id: i64,
-    pub created: DateTime<Local>,
-    pub url: Option<String>,
-    pub host: Option<String>,
-    pub remote_name: Option<String>,
-    pub size: Option<u64>,
-}
-
 #[derive(Debug, Clone, Default)]
 pub struct HistoryQuery {
     /// What was typed: see [`crate::search`].
@@ -878,22 +867,6 @@ impl History {
         Ok(rows.map(|r| r.map(PathBuf::from)).collect::<std::result::Result<_, _>>()?)
     }
 
-    /// Every upload that has a link or a known name on its destination.
-    pub fn uploads(&self) -> Result<Vec<Uploaded>> {
-        let mut stmt = self.conn.prepare("SELECT id, created, url, host, remote_name, size FROM history WHERE url IS NOT NULL OR remote_name IS NOT NULL")?;
-        let rows = stmt.query_map([], |r| {
-            Ok(Uploaded {
-                id: r.get(0)?,
-                created: Local.timestamp_millis_opt(r.get(1)?).single().unwrap_or_else(Local::now),
-                url: r.get(2)?,
-                host: r.get(3)?,
-                remote_name: r.get(4)?,
-                size: r.get::<_, Option<i64>>(5)?.and_then(|s| u64::try_from(s).ok()),
-            })
-        })?;
-        Ok(rows.collect::<std::result::Result<_, _>>()?)
-    }
-
     /// Record the files that went into an archive, in one transaction.
     pub fn add_archived(&self, files: &[ArchivedFile]) -> Result<()> {
         let tx = self.conn.unchecked_transaction()?;
@@ -1440,16 +1413,9 @@ mod tests {
     }
 
     #[test]
-    fn uploads_and_remote_archives() {
+    fn remote_archives_are_recorded() {
         let h = History::open_in_memory().unwrap();
-        let mut e = HistoryEntry::new(EntryKind::Image, "local.png");
-        e.url = Some("https://bucket.example/shots/a%20b_1.png?x=1".into());
-        let id = h.add(&e).unwrap();
-        // Never uploaded: not listed.
-        h.add(&HistoryEntry::new(EntryKind::Image, "kept.png")).unwrap();
-        let ups = h.uploads().unwrap();
-        assert_eq!(ups.len(), 1);
-        assert_eq!((ups[0].id, &ups[0].url), (id, &e.url));
+        let id = h.add(&HistoryEntry::new(EntryKind::Image, "local.png")).unwrap();
         assert!(h.is_temporary());
         let f = ArchivedFile {
             id: 0,

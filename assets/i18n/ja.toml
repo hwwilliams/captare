@@ -157,7 +157,7 @@
 # crates/captare/src/archiving.rs
 "Archiving is running in another Captare" = "別の Captare でアーカイブ処理が実行中です"
 
-# crates/captare/src/archiving.rs, crates/captare/src/archiving_remote.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
+# crates/captare/src/archiving.rs, crates/captare/src/ui/tools/mod.rs, crates/captare/src/ui/tools_extra/jobs.rs
 "Cancelled" = "キャンセルしました"
 
 # crates/captare/src/archiving.rs, crates/captare/src/ui/archive_window.rs, crates/captare/src/ui/main_window/pages/archive.rs, crates/captare/src/ui/main_window/pages/settings.rs
@@ -171,9 +171,6 @@
 
 # crates/captare/src/archiving.rs
 "{count} archived files couldn't be deleted; Captare tries again on the next run" = "アーカイブ済みの {count} 個のファイルを削除できませんでした。次回の実行時に再試行します"
-
-# crates/captare/src/archiving.rs
-"{n} file is too large to archive on its destination" = { other = "{n} 個のファイルは大きすぎるため、アップロード先でアーカイブできません" }
 
 # crates/captare/src/archiving.rs
 "Locked with classic keys: no post-quantum key is set" = "従来型の鍵でロック: 耐量子鍵が設定されていません"
@@ -3371,9 +3368,6 @@
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Archive the recordings folder" = "録画フォルダーをアーカイブ"
-
-# crates/captare/src/ui/main_window/pages/archive.rs
-"Archive the old files Captare uploaded there, in place. Their links stop working; the files stay in the Archive viewer" = "Captare がそこにアップロードした古いファイルを、その場でアーカイブします。リンクは機能しなくなりますが、ファイルはアーカイブビューアーに残ります"
 
 # crates/captare/src/ui/main_window/pages/archive.rs
 "Encrypt Archives" = "アーカイブを暗号化"
