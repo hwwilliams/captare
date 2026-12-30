@@ -131,6 +131,9 @@ pub fn run_blocking(cfg: &Config, lock: Lock, history: &Mutex<History>, secrets:
         s.errors.push(tr("Archiving is running in another Captare").to_string());
         return s;
     };
+    // What a run that never finished left there: the next start of the app removes it too,
+    // but `captare archive` may be all that runs.
+    let _ = std::fs::remove_dir_all(work_dir());
     let roots = roots(cfg);
     archive::remove_leftovers(&roots);
     let groups = match plan(&roots, cfg.archive.older_than_days, history) {

@@ -153,7 +153,7 @@ pub fn remove_leftovers(roots: &[PathBuf]) {
 
 /// Files last changed before this are older than `days`. More than a hundred years count as
 /// that: systems and calendars have a first day.
-pub fn cutoff(days: u32) -> SystemTime {
+fn cutoff(days: u32) -> SystemTime {
     let age = Duration::from_secs(u64::from(days.min(36_500)) * 86_400);
     SystemTime::now().checked_sub(age).unwrap_or(SystemTime::UNIX_EPOCH)
 }
