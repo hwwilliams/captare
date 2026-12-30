@@ -89,7 +89,7 @@ impl MainWindow {
             return false;
         }
         let m = &k.modifiers;
-        let done = if k.key == "delete" && !m.control && !m.alt && !m.platform && previewed.is_none() {
+        let done = if crate::ui::entry_menu::deletes(&k.key) && !m.control && !m.alt && !m.platform && previewed.is_none() {
             if ev.is_held {
                 // One question, and one answer, for each press.
             } else if m.shift {

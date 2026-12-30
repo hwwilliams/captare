@@ -249,10 +249,32 @@ mod imp {
     }
 }
 
+/// The Trash of the Finder.
 #[cfg(target_os = "macos")]
 mod imp {
-    pub fn trash(path: &std::path::Path) -> anyhow::Result<()> {
-        Err(super::NotKept(path.display().to_string(), "not supported on macOS yet".into()).into())
+    use std::path::{Path, PathBuf};
+
+    use anyhow::{Context as _, Result};
+    use objc2::rc::{Retained, autoreleasepool};
+    use objc2_foundation::{NSFileManager, NSString, NSURL};
+
+    pub fn trash(path: &Path) -> Result<()> {
+        move_there(path).map(drop)
+    }
+
+    /// Move `path` to the Trash; returns where it is now, if the system says.
+    pub(super) fn move_there(path: &Path) -> Result<Option<PathBuf>> {
+        let full = std::path::absolute(path)?;
+        let text = full.to_str().with_context(|| format!("{} has a name macOS can't pass on", full.display()))?;
+        autoreleasepool(|_| {
+            let url = NSURL::fileURLWithPath(&NSString::from_str(text));
+            let mut there: Option<Retained<NSURL>> = None;
+            // A failed move leaves the file where it is; it is never deleted instead.
+            NSFileManager::defaultManager()
+                .trashItemAtURL_resultingItemURL_error(&url, Some(&mut there))
+                .map_err(|e| super::NotKept(text.into(), e.localizedDescription().to_string()))?;
+            Ok(there.and_then(|u| u.path()).map(|p| PathBuf::from(p.to_string())))
+        })
     }
 }
 
@@ -279,6 +301,23 @@ mod tests {
         // Nothing to move: no note stays behind.
         assert!(super::imp::into_folder(&file, &trash, Some(&dir)).is_err());
         assert_eq!(std::fs::read_dir(trash.join("info")).unwrap().count(), 2);
+        std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// Takes its file out of the Trash again when it is done.
+    #[cfg(target_os = "macos")]
+    #[test]
+    fn a_file_goes_to_the_trash() {
+        let dir = std::env::temp_dir().join(format!("captare-trash-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join(format!("Captare test ü {}.txt", std::process::id()));
+        std::fs::write(&file, "test").unwrap();
+        let there = super::imp::move_there(&file).unwrap().expect("where it went");
+        assert!(!file.exists());
+        assert!(there.components().any(|c| c.as_os_str() == ".Trash"), "{}", there.display());
+        assert_eq!(std::fs::read_to_string(&there).unwrap(), "test");
+        std::fs::remove_file(&there).unwrap();
+        assert!(super::trash(&dir.join("none.png")).is_err());
         std::fs::remove_dir_all(&dir).unwrap();
     }
 

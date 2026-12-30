@@ -26,6 +26,8 @@ unsafe extern "C" {
     fn CGEventSourceKeyState(state: i32, key: u16) -> bool;
     fn CGPreflightScreenCaptureAccess() -> bool;
     fn CGRequestScreenCaptureAccess() -> bool;
+    /// "No rectangle": a window's picture then has the window's own bounds. A zero one doesn't.
+    static CGRectNull: CGRect;
 }
 
 pub(crate) struct MacBackend;
@@ -113,15 +115,21 @@ fn window_list() -> Vec<(u32, WindowInfo)> {
 
 fn capture_window(id: u32, info: WindowInfo) -> Result<WindowShot> {
     let img = cgw::create_image(
-        CGRect::new(&core_graphics::geometry::CGPoint::new(0.0, 0.0), &core_graphics::geometry::CGSize::new(0.0, 0.0)),
+        // SAFETY: a constant of CoreGraphics.
+        unsafe { CGRectNull },
         cgw::kCGWindowListOptionIncludingWindow,
         id,
         cgw::kCGWindowImageBoundsIgnoreFraming | cgw::kCGWindowImageBestResolution,
     )
     .ok_or_else(|| anyhow!("could not capture window (Screen Recording permission?)"))?;
     let image = cg_to_rgba(&img)?;
-    let scale = if info.logical.w > 0 { image.width() as f64 / info.logical.w as f64 } else { 1.0 };
+    // The window's bounds are in points, its picture in pixels: 2 on a Retina screen.
+    let scale = window_scale(image.width(), info.logical.w);
     Ok(WindowShot { info: Some(info), image, scale })
+}
+
+fn window_scale(pixels: u32, points: i32) -> f64 {
+    if points > 0 { f64::from(pixels) / f64::from(points) } else { 1.0 }
 }
 
 pub fn cursor() -> Option<(i32, i32)> {
@@ -217,5 +225,15 @@ impl Backend for MacBackend {
 
     fn cursor_position(&self) -> Option<(i32, i32)> {
         cursor()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn a_retina_window_is_two_pixels_to_a_point() {
+        assert_eq!(super::window_scale(1600, 800), 2.0);
+        assert_eq!(super::window_scale(800, 800), 1.0);
+        assert_eq!(super::window_scale(10, 0), 1.0);
     }
 }
