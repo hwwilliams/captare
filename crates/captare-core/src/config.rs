@@ -1468,8 +1468,6 @@ pub struct HistorySettings {
     pub type_to_clear: bool,
     /// Thumbnails say their file type (PNG, MP4) in the corner, as a faint watermark.
     pub show_file_type: bool,
-    /// How the preview draws a picture shrunk to fit.
-    pub preview_quality: PreviewQuality,
     /// How the preview draws a picture zoomed in past twice its size.
     pub preview_zoom_pixels: ResolutionFilter,
     /// Read the text in every capture in the background, so a search finds it.
@@ -1505,17 +1503,6 @@ pub enum HomeNames {
     Hidden,
 }
 
-/// How the History preview draws a picture shrunk to fit the screen.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
-#[serde(rename_all = "snake_case")]
-pub enum PreviewQuality {
-    /// Resized carefully to the screen pixels it covers: as sharp as the file allows.
-    #[default]
-    High,
-    /// Left to the graphics card: quicker, but text and thin lines can look rough.
-    Fast,
-}
-
 impl Default for HistorySettings {
     fn default() -> Self {
         Self {
@@ -1528,7 +1515,6 @@ impl Default for HistorySettings {
             home_view: HomeView::default(),
             type_to_clear: true,
             show_file_type: true,
-            preview_quality: PreviewQuality::High,
             preview_zoom_pixels: ResolutionFilter::Sharp,
             read_text: false,
             note_windows: true,
@@ -3007,6 +2993,15 @@ mod tests {
         c.output.second_dir = "/mnt/other".into();
         let back = Config::parse(&toml::to_string(&c).unwrap()).unwrap();
         assert_eq!(back.output.spare_dirs()[0], PathBuf::from("/mnt/other"));
+    }
+
+    #[test]
+    fn a_file_with_the_removed_preview_quality_still_loads() {
+        for value in ["fast", "high"] {
+            let c = Config::parse(&format!("[history]\npreview_quality = \"{value}\"\nmax_entries = 7\n")).unwrap();
+            assert_eq!(c.history.max_entries, 7);
+            assert!(!toml::to_string(&c).unwrap().contains("preview_quality"));
+        }
     }
 
     #[test]

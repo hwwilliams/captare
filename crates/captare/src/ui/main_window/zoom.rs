@@ -7,7 +7,7 @@ use gpui::{Bounds, Pixels, Point};
 use std::cell::Cell;
 use std::rc::Rc;
 
-use captare_core::config::{PreviewQuality, ResolutionFilter};
+use captare_core::config::ResolutionFilter;
 
 /// Most zoomed-in scale, in actual-size multiples.
 const MAX_ZOOM: f32 = 32.0;
@@ -42,13 +42,13 @@ enum Fine {
 
 /// The copy a picture of `img` pixels needs when it is shown at `ratio` screen pixels per
 /// picture pixel; `None` where it is drawn as it is (at its own size, or as the settings say).
-fn fine_copy(ratio: f32, img: (f32, f32), quality: PreviewQuality, zoomed: ResolutionFilter) -> Option<Fine> {
+fn fine_copy(ratio: f32, img: (f32, f32), zoomed: ResolutionFilter) -> Option<Fine> {
     if !ratio.is_finite() || ratio <= 0.0 {
         return None;
     }
     let (w, h) = (img.0.max(1.0) as u64, img.1.max(1.0) as u64);
     if ratio < 0.995 {
-        if quality != PreviewQuality::High || w * h > DOWN_MAX_SOURCE_PIXELS {
+        if w * h > DOWN_MAX_SOURCE_PIXELS {
             return None;
         }
         let side = |v: u64| ((v as f32 * ratio).round() as u32).max(1);
@@ -365,10 +365,9 @@ impl MainWindow {
                 self.view.zoom_by(f, None);
             }
         }
-        let h = &AppState::config(cx).history;
-        let (quality, zoomed) = (h.preview_quality, h.preview_zoom_pixels);
+        let zoomed = AppState::config(cx).history.preview_zoom_pixels;
         let want = match (&playing, self.view.geometry()) {
-            (None, Some((_, size, fit, one, _))) => fine_copy(self.view.zoom.current(fit) / one, size, quality, zoomed),
+            (None, Some((_, size, fit, one, _))) => fine_copy(self.view.zoom.current(fit) / one, size, zoomed),
             _ => None,
         };
         let fine = self.fine_image(&path, want, cx);
@@ -516,7 +515,7 @@ impl MainWindow {
 
 #[cfg(test)]
 mod tests {
-    use super::{BLOCKS_MAX_FACTOR, Fine, PreviewQuality, ResolutionFilter, Zoom, fine_copy};
+    use super::{BLOCKS_MAX_FACTOR, Fine, ResolutionFilter, Zoom, fine_copy};
 
     #[test]
     fn fit_never_upscales_past_actual_size() {
@@ -562,22 +561,20 @@ mod tests {
 
     #[test]
     fn the_preview_copy_fits_the_size_shown() {
-        use PreviewQuality::{Fast, High};
         use ResolutionFilter::{Sharp, Smooth};
-        let f = |r: f32, img: (f32, f32)| fine_copy(r, img, High, Sharp);
+        let f = |r: f32, img: (f32, f32)| fine_copy(r, img, Sharp);
         // At its own size: drawn as it is.
         assert_eq!(f(1.0, (300.0, 200.0)), None);
         assert_eq!(f(1.99, (300.0, 200.0)), None);
         // Shrunk to fit: a copy of exactly the screen pixels it covers.
         assert_eq!(f(0.5, (3840.0, 2160.0)), Some(Fine::Down(1920, 1080)));
         assert_eq!(f(0.4, (969.0, 725.0)), Some(Fine::Down(388, 290)));
-        assert_eq!(fine_copy(0.5, (3840.0, 2160.0), Fast, Sharp), None);
         assert_eq!(f(0.1, (20_000.0, 20_000.0)), None, "too big to decode for the preview");
         // Zoomed in: blocks.
         assert_eq!(f(2.0, (300.0, 200.0)), Some(Fine::Blocks(2)));
         assert_eq!(f(5.7, (300.0, 200.0)), Some(Fine::Blocks(5)));
         assert_eq!(f(40.0, (300.0, 200.0)), Some(Fine::Blocks(BLOCKS_MAX_FACTOR)));
-        assert_eq!(fine_copy(4.0, (300.0, 200.0), High, Smooth), None);
+        assert_eq!(fine_copy(4.0, (300.0, 200.0), Smooth), None);
         assert_eq!(f(f32::NAN, (300.0, 200.0)), None);
         // A large picture gets a smaller copy, or none.
         assert_eq!(f(8.0, (1920.0, 1080.0)), Some(Fine::Blocks(2)));
