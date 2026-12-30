@@ -6216,6 +6216,9 @@
 "Show copy / save / upload / annotate buttons under the selection" = "선택 영역 아래에 복사 / 저장 / 업로드 / 주석 버튼 표시"
 
 # crates/captare/src/ui/task_settings/pages.rs
+"Hold Cmd to add regions; they are combined" = "Cmd을 누른 채 영역을 추가하면 합쳐집니다"
+
+# crates/captare/src/ui/task_settings/pages.rs
 "Hold Ctrl to add regions; they are combined" = "Ctrl을 누른 채 영역을 추가하면 합쳐집니다"
 
 # crates/captare/src/ui/task_settings/pages.rs

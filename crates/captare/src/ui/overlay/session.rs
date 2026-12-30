@@ -313,8 +313,9 @@ impl Session {
                 } else if let Some(s) = self.selection.filter(|s| s.contains(p)) {
                     self.drag = Some(Drag::Move { grab: p, orig: s });
                 } else {
+                    // Ctrl+click is a right click on a Mac, so Cmd adds a region there.
                     if self.settings.multi_region
-                        && modifiers.control
+                        && (modifiers.control || cfg!(target_os = "macos") && modifiers.platform)
                         && let Some(s) = self.selection.take()
                     {
                         self.extra.push(s);
