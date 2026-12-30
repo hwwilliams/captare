@@ -1105,6 +1105,11 @@ fn run_workflow_reply(name: String, reply: Option<crate::command::Responder>, cx
                 log::warn!("workflow {name} not run: it runs another workflow");
                 crate::command::reply(reply, crate::command::Reply::error(format!("workflow \"{name}\" runs another workflow, which isn't allowed")))
             }
+            // Running it only shows the notice, so the script hears a failure too.
+            action @ HotkeyAction::PixelEditor => {
+                run_action(action, Some(w.name), cx);
+                crate::command::reply(reply, crate::command::Reply::error(format!("workflow \"{name}\" opens the Pixel Editor, which was removed from Captare")))
+            }
             action => run_action(action, Some(w.name), cx),
         },
         None => {
@@ -1527,7 +1532,7 @@ pub fn run_action(action: HotkeyAction, workflow: Option<String>, cx: &mut App) 
         A::MouseHighlighter => ui::tools_more::open(ui::tools_more::MoreTool::MouseHighlighter, cx),
         A::BackgroundRemover => ui::tools_more::open(ui::tools_more::MoreTool::BackgroundRemover, cx),
         A::PhotoEditor => ui::tools_more::open(ui::tools_more::MoreTool::PhotoEditor, cx),
-        A::PixelEditor => pipeline::show_error(&crate::i18n::action_label(&action), &anyhow::anyhow!(tr("This tool was removed from Captare.")), cx),
+        A::PixelEditor => pipeline::error(&crate::i18n::action_label(&action), &anyhow::anyhow!(tr("This tool was removed from Captare.")), cx),
         A::AnimatedGifTrimmer => ui::tools_more::open(ui::tools_more::MoreTool::AnimatedGifTrimmer, cx),
         A::VideoPlayer => ui::tools_more::open(ui::tools_more::MoreTool::VideoPlayer, cx),
         A::AnalyzeImage => ui::tools_more::open(ui::tools_more::MoreTool::AnalyzeImage, cx),

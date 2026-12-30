@@ -249,10 +249,6 @@ fn blend_image(dst: &mut RgbaImage, src: &RgbaImage, opacity: u8, mode: BlendMod
             let dp = dst.get_pixel(x, y).0;
             let da = dp[3] as f32 / 255.0;
             let out_a = sa + da * (1.0 - sa);
-            if out_a <= 0.0 {
-                dst.put_pixel(x, y, image::Rgba([0, 0, 0, 0]));
-                continue;
-            }
             let mut out = [0u8; 4];
             for c in 0..3 {
                 let sc = sp[c] as f32 / 255.0;
