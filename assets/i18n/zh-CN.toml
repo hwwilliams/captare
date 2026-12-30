@@ -5771,6 +5771,18 @@
 # crates/captare/src/ui/task_settings/mod.rs
 "Search Results" = "搜索结果"
 
+# crates/captare/src/ui/main_window/pages/settings.rs
+"No text recognizer is available. Install Tesseract." = "没有可用的文字识别工具。请安装 Tesseract。"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Apple Vision is built in; Tesseract must be installed and knows more languages" = "Apple Vision 为系统内置；Tesseract 需要安装，支持的语言更多"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Invalid: use codes from the list below" = "无效：请使用下方列表中的代码"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Codes joined with commas, e.g. en-US,de-DE. Empty: detected automatically" = "用逗号分隔的代码，例如 en-US,de-DE。留空：自动检测"
+
 # crates/captare/src/ui/task_settings/pages.rs
 "Software" = "软件"
 

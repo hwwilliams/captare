@@ -5770,6 +5770,18 @@
 # crates/captare/src/ui/task_settings/mod.rs
 "Search Results" = "Suchergebnisse"
 
+# crates/captare/src/ui/main_window/pages/settings.rs
+"No text recognizer is available. Install Tesseract." = "Keine Texterkennung verfügbar. Installieren Sie Tesseract."
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Apple Vision is built in; Tesseract must be installed and knows more languages" = "Apple Vision ist eingebaut; Tesseract muss installiert sein und kennt mehr Sprachen"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Invalid: use codes from the list below" = "Ungültig: Verwenden Sie Codes aus der Liste unten"
+
+# crates/captare/src/ui/task_settings/pages.rs
+"Codes joined with commas, e.g. en-US,de-DE. Empty: detected automatically" = "Mit Kommas verbundene Codes, z. B. en-US,de-DE. Leer: automatische Erkennung"
+
 # crates/captare/src/ui/task_settings/pages.rs
 "Software" = "Software"
 
