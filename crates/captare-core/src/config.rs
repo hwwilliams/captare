@@ -1411,7 +1411,7 @@ impl Default for TextFileSettings {
 pub struct PrintSettings {
     /// With the page layout below; off: as the system prints pictures.
     pub own_layout: bool,
-    /// Ask for the printer first (Windows); off: the default printer.
+    /// Ask for the printer first (Windows, macOS); off: the default printer.
     pub ask: bool,
     pub margin_mm: f32,
     pub rotate: bool,

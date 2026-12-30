@@ -205,7 +205,7 @@ impl Editor {
             let res = cx
                 .background_spawn(async move {
                     let img = doc.render();
-                    if how.own_layout {
+                    if how.own_layout || cfg!(target_os = "macos") {
                         return crate::ui::task_windows::print_image(&img, &how);
                     }
                     // The app's private runtime folder (never the shared temp folder: the

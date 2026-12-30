@@ -340,7 +340,7 @@ impl TaskWindow {
                 t,
             ))
             .group(own, true, |d| {
-                d.when(cfg!(windows), |d| {
+                d.when(cfg!(any(windows, target_os = "macos")), |d| {
                     d.child(row(tr("Ask for the Printer"), Some(tr("Off: prints on the default printer right away")), self.toggle("print-ask", p.ask, G, |c| c.print.ask = !c.print.ask, t), t))
                 })
                 .child(row(

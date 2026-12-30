@@ -571,7 +571,8 @@ pub fn print_file(path: &std::path::Path) -> anyhow::Result<()> {
 /// Print the picture in `path` as Settings says; `deleted_soon`: the file goes right after.
 /// `Ok(false)`: the user cancelled it.
 pub fn print_picture(path: &std::path::Path, s: &captare_core::config::PrintSettings, deleted_soon: bool) -> anyhow::Result<bool> {
-    if s.own_layout {
+    // macOS: only this way has a print dialog.
+    if s.own_layout || cfg!(target_os = "macos") {
         let img = captare_image::encode::open(path)?;
         return print_image(&img, s);
     }
@@ -580,6 +581,8 @@ pub fn print_picture(path: &std::path::Path, s: &captare_core::config::PrintSett
 
 /// Print `img` with the layout chosen in Settings.
 pub fn print_image(img: &RgbaImage, s: &captare_core::config::PrintSettings) -> anyhow::Result<bool> {
+    // Reached with the layout off on macOS only: the usual one then.
+    let s = if s.own_layout { s.clone() } else { captare_core::config::PrintSettings { ask: s.ask, ..Default::default() } };
     let layout = captare_capture::print::Layout { margin_mm: s.margin_mm, rotate: s.rotate, shrink: s.shrink, enlarge: s.enlarge, center: s.center };
     captare_capture::print::print(img, &layout, s.ask, "Captare")
 }
