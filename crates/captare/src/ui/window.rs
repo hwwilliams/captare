@@ -14,6 +14,8 @@ pub fn raise(window: &mut gpui::Window) {
     {
         return;
     }
+    #[cfg(target_os = "macos")]
+    crate::ui::mac_app::activate();
     window.activate();
 }
 
@@ -192,7 +194,9 @@ fn open_with<V: 'static + gpui::Render>(
     // Where it was left (saved with the title bar already in its size).
     let restored = remember.is_some_and(|r| crate::ui::placement::apply(&title, r, &mut opts, cx));
     log::debug!("{}window \"{title}\" opens", crate::trail::current());
-    cx.open_window(opts, move |window, cx| {
+    #[cfg(target_os = "macos")]
+    let focus = opts.focus;
+    let opened = cx.open_window(opts, move |window, cx| {
         let key = title.to_string();
         crate::ui::csd::register(window, title, grown, cx);
         // Any window may be the only open one when the system switches to dark or light.
@@ -203,7 +207,12 @@ fn open_with<V: 'static + gpui::Render>(
             view.update(cx, |_, cx| cx.observe_window_bounds(window, move |_, window, cx| crate::ui::placement::note(&key, window, cx)).detach());
         }
         view
-    })
+    });
+    #[cfg(target_os = "macos")]
+    if let Ok(handle) = &opened {
+        crate::ui::mac_app::opened(handle.window_id(), focus, cx);
+    }
+    opened
 }
 
 /// When the last command was dispatched, for the "first frame after N ms" timing log

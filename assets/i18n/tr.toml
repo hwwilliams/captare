@@ -3067,6 +3067,18 @@
 # crates/captare/src/ui/history_window/views.rs
 "Moved or Deleted" = "Taşınmış veya silinmiş"
 
+# crates/captare/src/ui/mac_app.rs
+"Settings…" = "Ayarlar…"
+
+# crates/captare/src/ui/mac_app.rs
+"Hide Captare" = "Captare'yi Gizle"
+
+# crates/captare/src/ui/mac_app.rs
+"Cut" = "Kes"
+
+# crates/captare/src/ui/mac_app.rs
+"Close Window" = "Pencereyi Kapat"
+
 # crates/captare/src/ui/main_window/history.rs
 "the link leads to a web page, not to the file itself" = "bağlantı dosyanın kendisine değil, bir web sayfasına gidiyor"
 

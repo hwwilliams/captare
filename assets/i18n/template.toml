@@ -91,7 +91,7 @@
 # crates/captare/src/app.rs, crates/captare/src/ui/editor/mod.rs, crates/captare/src/ui/tools_more.rs
 "Discard your changes?" = "Discard your changes?"
 
-# crates/captare/src/app.rs, crates/captare/src/menu_model.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
+# crates/captare/src/app.rs, crates/captare/src/menu_model.rs, crates/captare/src/ui/mac_app.rs, captare-core: HotkeyAction (tray, hotkeys, menus)
 "Quit Captare" = "Quit Captare"
 
 # crates/captare/src/app.rs
@@ -467,7 +467,7 @@
 # crates/captare/src/menu_model.rs, crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/task_settings/pages.rs
 "Fullscreen" = "Fullscreen"
 
-# crates/captare/src/menu_model.rs, crates/captare/src/ui/history_window/preview.rs
+# crates/captare/src/menu_model.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/mac_app.rs
 "Window" = "Window"
 
 # crates/captare/src/menu_model.rs
@@ -1419,7 +1419,7 @@
 # crates/captare/src/ui/confirm.rs
 "What's New" = "What's New"
 
-# crates/captare/src/ui/csd.rs
+# crates/captare/src/ui/csd.rs, crates/captare/src/ui/mac_app.rs
 "Minimize" = "Minimize"
 
 # crates/captare/src/ui/csd.rs
@@ -1551,7 +1551,7 @@
 # crates/captare/src/ui/debug.rs, crates/captare/src/ui/tools_extra/panels.rs
 "Save…" = "Save…"
 
-# crates/captare/src/ui/debug.rs, crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools/recognized.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/analyze.rs
+# crates/captare/src/ui/debug.rs, crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/entry_menu.rs, crates/captare/src/ui/history_window/preview.rs, crates/captare/src/ui/mac_app.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/task_windows.rs, crates/captare/src/ui/tools/body.rs, crates/captare/src/ui/tools/color_picker.rs, crates/captare/src/ui/tools/recognized.rs, crates/captare/src/ui/tools_extra/panels.rs, crates/captare/src/ui/tools_more/bgremove.rs, crates/captare/src/ui/tools_more/kwin_tools.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs, crates/captare/src/ui/tools_remote/analyze.rs
 "Copy" = "Copy"
 
 # crates/captare/src/ui/dialogs.rs, crates/captare/src/ui/uploader_prompt.rs
@@ -1698,7 +1698,7 @@
 # crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/effects.rs, crates/captare/src/ui/main_window/pages/effects.rs, crates/captare/src/ui/main_window/pages/workflows.rs
 "Duplicate" = "Duplicate"
 
-# crates/captare/src/ui/editor/menus.rs
+# crates/captare/src/ui/editor/menus.rs, crates/captare/src/ui/mac_app.rs
 "Select All" = "Select All"
 
 # crates/captare/src/ui/editor/menus.rs
@@ -2199,7 +2199,7 @@
 # crates/captare/src/ui/editor/panels.rs
 "Edge Size" = "Edge Size"
 
-# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/actions.rs
+# crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/mac_app.rs, crates/captare/src/ui/main_window/pages/custom_uploaders.rs, crates/captare/src/ui/main_window/pages/settings.rs, crates/captare/src/ui/task_settings/actions.rs
 "Edit" = "Edit"
 
 # crates/captare/src/ui/editor/render.rs, crates/captare/src/ui/overlay/toolbar.rs, crates/captare/src/ui/tools_more/photo.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
@@ -3221,6 +3221,21 @@
 
 # crates/captare/src/ui/history_window/views.rs
 "Moved or Deleted" = "Moved or Deleted"
+
+# crates/captare/src/ui/mac_app.rs
+"Settings…" = "Settings…"
+
+# crates/captare/src/ui/mac_app.rs
+"Hide Captare" = "Hide Captare"
+
+# crates/captare/src/ui/mac_app.rs
+"Cut" = "Cut"
+
+# crates/captare/src/ui/mac_app.rs, crates/captare/src/ui/tools_more/pixel/panels.rs
+"Paste" = "Paste"
+
+# crates/captare/src/ui/mac_app.rs
+"Close Window" = "Close Window"
 
 # crates/captare/src/ui/main_window/history.rs
 "the link leads to a web page, not to the file itself" = "the link leads to a web page, not to the file itself"
@@ -8118,9 +8133,6 @@
 
 # crates/captare/src/ui/tools_more/pixel/panels.rs
 "Global (Replace Color)" = "Global (Replace Color)"
-
-# crates/captare/src/ui/tools_more/pixel/panels.rs
-"Paste" = "Paste"
 
 # crates/captare/src/ui/tools_more/pixel/panels.rs
 "Ctrl+A Selects All · Arrows Move · Enter Applies" = "Ctrl+A Selects All · Arrows Move · Enter Applies"

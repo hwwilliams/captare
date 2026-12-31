@@ -3082,6 +3082,18 @@
 # crates/captare/src/ui/history_window/views.rs
 "Moved or Deleted" = "Переміщені або видалені"
 
+# crates/captare/src/ui/mac_app.rs
+"Settings…" = "Параметри…"
+
+# crates/captare/src/ui/mac_app.rs
+"Hide Captare" = "Сховати Captare"
+
+# crates/captare/src/ui/mac_app.rs
+"Cut" = "Вирізати"
+
+# crates/captare/src/ui/mac_app.rs
+"Close Window" = "Закрити вікно"
+
 # crates/captare/src/ui/main_window/history.rs
 "the link leads to a web page, not to the file itself" = "посилання веде на вебсторінку, а не на сам файл"
 
