@@ -5542,6 +5542,21 @@
 # crates/captare/src/ui/same_names.rs
 "Name {n} File" = { one = "Name {n} File", other = "Name All {n} Files" }
 
+# crates/captare/src/ui/screen_permission.rs
+"Captare can't record the screen yet" = "Captare can't record the screen yet"
+
+# crates/captare/src/ui/screen_permission.rs
+"Screen Recording Permission" = "Screen Recording Permission"
+
+# crates/captare/src/ui/screen_permission.rs
+"Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again." = "Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again."
+
+# crates/captare/src/ui/screen_permission.rs
+"Open System Settings" = "Open System Settings"
+
+# crates/captare/src/ui/screen_permission.rs
+"Not Now" = "Not Now"
+
 # crates/captare/src/ui/scroll_capture.rs
 "Scrolling capture" = "Scrolling capture"
 

@@ -24,7 +24,7 @@ use crate::{Backend, MonitorShot, WindowInfo, WindowShot};
 unsafe extern "C" {
     fn CGEventSourceButtonState(state: i32, button: u32) -> bool;
     fn CGEventSourceKeyState(state: i32, key: u16) -> bool;
-    fn CGPreflightScreenCaptureAccess() -> bool;
+    pub(crate) fn CGPreflightScreenCaptureAccess() -> bool;
     fn CGRequestScreenCaptureAccess() -> bool;
 }
 
@@ -41,6 +41,13 @@ impl MacBackend {
         }
         Ok(MacBackend)
     }
+}
+
+fn require_screen_recording() -> Result<()> {
+    if !crate::permission::screen_recording_allowed() {
+        return Err(crate::permission::ScreenRecordingRefused.into());
+    }
+    Ok(())
 }
 
 fn cg_to_rgba(img: &CGImage) -> Result<RgbaImage> {
@@ -164,6 +171,7 @@ impl Backend for MacBackend {
     }
 
     fn capture_monitors(&self, _show_cursor: bool) -> Result<Vec<MonitorShot>> {
+        require_screen_recording()?;
         let layout = self.layout()?;
         let ids = CGDisplay::active_displays().map_err(|e| anyhow!("CGGetActiveDisplayList failed: {e}"))?;
         ids.into_iter()
@@ -176,11 +184,14 @@ impl Backend for MacBackend {
     }
 
     fn capture_active_window(&self, _show_cursor: bool, _decorations: bool) -> Result<WindowShot> {
+        require_screen_recording()?;
         let (id, info) = window_list().into_iter().next().ok_or_else(|| anyhow!("no window"))?;
         capture_window(id, info)
     }
 
     fn capture_window_interactive(&self, _show_cursor: bool, _decorations: bool) -> Result<WindowShot> {
+        // Before the wait for a click, which would be for nothing.
+        require_screen_recording()?;
         // Wait for a left click (Escape cancels), then capture the window under it. A
         // button still held from the click that started this is let go of first, as on
         // Windows: it would pick the window under it at once.

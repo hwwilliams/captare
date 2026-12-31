@@ -119,6 +119,10 @@ pub enum Command {
         heading: String,
         message: String,
     },
+    /// Say that macOS's Screen Recording permission is missing and how to give it. Never
+    /// sent by the command line.
+    #[serde(skip)]
+    ExplainScreenRecording,
     /// Show Captare's notification pop-up. Never sent by the command line.
     #[serde(skip)]
     Toast {
@@ -426,6 +430,7 @@ impl std::fmt::Display for Command {
             | Command::TrayMiddleClick
             | Command::TrayMenu { .. }
             | Command::Welcome
+            | Command::ExplainScreenRecording
             | Command::SetTrayStyle { .. }
             | Command::Set { .. }
             | Command::Entry { .. }

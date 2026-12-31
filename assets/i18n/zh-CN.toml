@@ -5280,6 +5280,21 @@
 # crates/captare/src/ui/same_names.rs
 "Name {n} File" = { other = "命名 {n} 个文件" }
 
+# crates/captare/src/ui/screen_permission.rs
+"Captare can't record the screen yet" = "Captare 目前还无法录制屏幕"
+
+# crates/captare/src/ui/screen_permission.rs
+"Screen Recording Permission" = "屏幕录制权限"
+
+# crates/captare/src/ui/screen_permission.rs
+"Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again." = "请在“系统设置”>“隐私与安全性”>“录屏与系统录音”中打开 Captare。然后退出 Captare 并重新打开。"
+
+# crates/captare/src/ui/screen_permission.rs
+"Open System Settings" = "打开系统设置"
+
+# crates/captare/src/ui/screen_permission.rs
+"Not Now" = "以后再说"
+
 # crates/captare/src/ui/scroll_capture.rs
 "Scrolling capture" = "滚动截图"
 

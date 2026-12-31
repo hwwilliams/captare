@@ -5280,6 +5280,21 @@
 # crates/captare/src/ui/same_names.rs
 "Name {n} File" = { one = "{n} bestand benoemen", other = "Alle {n} bestanden benoemen" }
 
+# crates/captare/src/ui/screen_permission.rs
+"Captare can't record the screen yet" = "Captare kan het scherm nog niet opnemen"
+
+# crates/captare/src/ui/screen_permission.rs
+"Screen Recording Permission" = "Toestemming voor schermopname"
+
+# crates/captare/src/ui/screen_permission.rs
+"Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again." = "Zet Captare aan in Systeeminstellingen > Privacy en beveiliging > Scherm- en systeemaudio-opname. Stop Captare daarna en open het opnieuw."
+
+# crates/captare/src/ui/screen_permission.rs
+"Open System Settings" = "Open Systeeminstellingen"
+
+# crates/captare/src/ui/screen_permission.rs
+"Not Now" = "Niet nu"
+
 # crates/captare/src/ui/scroll_capture.rs
 "Scrolling capture" = "Scrollende opname"
 

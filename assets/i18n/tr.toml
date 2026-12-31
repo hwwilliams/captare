@@ -5265,6 +5265,21 @@
 # crates/captare/src/ui/same_names.rs
 "Name {n} File" = { other = "{n} dosyayı adlandır" }
 
+# crates/captare/src/ui/screen_permission.rs
+"Captare can't record the screen yet" = "Captare henüz ekranı kaydedemiyor"
+
+# crates/captare/src/ui/screen_permission.rs
+"Screen Recording Permission" = "Ekran Kaydı İzni"
+
+# crates/captare/src/ui/screen_permission.rs
+"Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again." = "Sistem Ayarları > Gizlilik ve Güvenlik > Ekran ve Sistem Sesi Kaydı bölümünde Captare'yi açın. Ardından Captare'den çıkıp yeniden açın."
+
+# crates/captare/src/ui/screen_permission.rs
+"Open System Settings" = "Sistem Ayarlarını Aç"
+
+# crates/captare/src/ui/screen_permission.rs
+"Not Now" = "Şimdi Değil"
+
 # crates/captare/src/ui/scroll_capture.rs
 "Scrolling capture" = "Kaydırmalı yakalama"
 

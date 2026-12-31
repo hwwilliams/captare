@@ -5265,6 +5265,21 @@
 # crates/captare/src/ui/same_names.rs
 "Name {n} File" = { other = "파일 {n}개 이름 지정" }
 
+# crates/captare/src/ui/screen_permission.rs
+"Captare can't record the screen yet" = "Captare가 아직 화면을 기록할 수 없습니다"
+
+# crates/captare/src/ui/screen_permission.rs
+"Screen Recording Permission" = "화면 기록 권한"
+
+# crates/captare/src/ui/screen_permission.rs
+"Turn on Captare in System Settings > Privacy & Security > Screen & System Audio Recording. Then quit Captare and open it again." = "시스템 설정 > 개인정보 보호 및 보안 > 화면 및 시스템 오디오 녹음에서 Captare를 켜십시오. 그런 다음 Captare를 종료하고 다시 여십시오."
+
+# crates/captare/src/ui/screen_permission.rs
+"Open System Settings" = "시스템 설정 열기"
+
+# crates/captare/src/ui/screen_permission.rs
+"Not Now" = "나중에"
+
 # crates/captare/src/ui/scroll_capture.rs
 "Scrolling capture" = "스크롤 캡처"
 
