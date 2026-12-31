@@ -1649,11 +1649,13 @@ pub struct OcrSettings {
     pub engine: OcrEngine,
     /// Windows OCR language tag (`"en-US"`); empty: the languages of the user's profile.
     pub windows_language: String,
+    /// Apple Vision language codes ("en-US,de-DE"); empty: detected.
+    pub vision_languages: String,
 }
 
 impl Default for OcrSettings {
     fn default() -> Self {
-        Self { languages: "eng".into(), copy_to_clipboard: true, show_result_window: true, single_line: false, engine: OcrEngine::Auto, windows_language: String::new() }
+        Self { languages: "eng".into(), copy_to_clipboard: true, show_result_window: true, single_line: false, engine: OcrEngine::Auto, windows_language: String::new(), vision_languages: String::new() }
     }
 }
 
@@ -1713,11 +1715,14 @@ impl Default for PinSettings {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 #[serde(rename_all = "snake_case")]
 pub enum OcrEngine {
-    /// The one built into Windows when it has a language, otherwise Tesseract.
+    /// Apple Vision on macOS, the one built into Windows when it has a language, otherwise
+    /// Tesseract.
     #[default]
     Auto,
     /// Windows' own OCR (Windows 10 and 11, no install).
     Windows,
+    /// Apple Vision (macOS, no install).
+    Vision,
     /// The `tesseract` program.
     Tesseract,
 }

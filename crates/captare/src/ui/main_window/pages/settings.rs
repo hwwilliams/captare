@@ -683,7 +683,7 @@ impl MainWindow {
                     self.toggle("read-text", history.read_text, |c| c.history.read_text = !c.history.read_text, t),
                     t,
                 ))
-                .when(history.read_text && !ocr_ready, |d| d.child(div().pb_2().text_xs().text_color(t.warning).child(tr("No text recognizer is available. Install Tesseract, or a language with text recognition in Windows."))))
+                .when(history.read_text && !ocr_ready, |d| d.child(div().pb_2().text_xs().text_color(t.warning).child(if cfg!(windows) { tr("No text recognizer is available. Install Tesseract, or a language with text recognition in Windows.") } else { tr("No text recognizer is available. Install Tesseract.") })))
                 .child(row(
                     tr("Note Program and Window Title"),
                     Some(tr("Keeps them with each capture, on this computer only, so History can search and filter by them")),
